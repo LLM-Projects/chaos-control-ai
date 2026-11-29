@@ -148,6 +148,7 @@ function NavLinks({ isScrolled }: { isScrolled: boolean }) {
   return (
     <nav className="flex items-center space-x-8">
       <NavLink href="#services" isScrolled={isScrolled}>What We Offer</NavLink>
+      <NavLink href="/blog" isScrolled={isScrolled}>Blog</NavLink>
       <NavLink href="#testimonials" isScrolled={isScrolled}>Testimonials</NavLink>
       <NavLink href="#contact" isScrolled={isScrolled}>Contact</NavLink>
     </nav>
@@ -159,6 +160,9 @@ function MobileNavLinks({ closeMenu }: { closeMenu: () => void }) {
     <nav className="flex flex-col space-y-6">
       <MobileNavLink href="#services" onClick={closeMenu}>
         What We Offer
+      </MobileNavLink>
+      <MobileNavLink href="/blog" onClick={closeMenu}>
+        Blog
       </MobileNavLink>
       <MobileNavLink href="#testimonials" onClick={closeMenu}>
         Testimonials
