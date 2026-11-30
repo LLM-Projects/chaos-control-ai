@@ -90,7 +90,7 @@ export default function Navbar() {
                 <Moon className="absolute h-5 w-5 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
               </Button>
               <Button asChild className="bg-primary hover:bg-primary/90 text-primary-foreground">
-                <a href="https://calendly.com/skandavivek/30min" target="_blank" rel="noopener noreferrer">Book a Call</a>
+                <a href="#newsletter">Subscribe</a>
               </Button>
             </div>
           </div>
@@ -133,7 +133,7 @@ export default function Navbar() {
               <div className="flex flex-col space-y-8 mt-12">
                 <MobileNavLinks closeMenu={() => setIsMobileMenuOpen(false)} />
                 <Button asChild className="w-full">
-                  <a href="https://calendly.com/skandavivek/30min" target="_blank" rel="noopener noreferrer">Book a Call</a>
+                  <a href="#newsletter">Subscribe</a>
                 </Button>
               </div>
             </div>
