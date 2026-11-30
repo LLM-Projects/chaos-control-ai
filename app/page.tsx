@@ -5,6 +5,7 @@ import WhatWeOffer from "@/components/what-we-offer";
 import OurWorks from "@/components/our-works";
 import Testimonials from "@/components/testimonials";
 import Consultation from "@/components/consultation";
+import Newsletter from "@/components/newsletter";
 import Footer from "@/components/footer";
 
 export default function Home() {
@@ -18,6 +19,7 @@ export default function Home() {
       <OurWorks />
       <Testimonials />
       <Consultation />
+      <Newsletter />
       <Footer />
     </main>
   );
