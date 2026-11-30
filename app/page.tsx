@@ -4,7 +4,7 @@ import WhatWeOffer from "@/components/what-we-offer";
 // import InThePress from "@/components/in-the-press";
 import OurWorks from "@/components/our-works";
 import Testimonials from "@/components/testimonials";
-import Consultation from "@/components/consultation";
+import Newsletter from "@/components/newsletter";
 import Footer from "@/components/footer";
 
 export default function Home() {
@@ -17,7 +17,7 @@ export default function Home() {
       <InThePress /> */}
       <OurWorks />
       <Testimonials />
-      <Consultation />
+      <Newsletter />
       <Footer />
     </main>
   );
