@@ -75,4 +75,4 @@ I will keep using leaderboards; I will stop reading them as model rankings. Five
 
 **Run the task five times before believing a delta.** Ten points of standard deviation means a single-run comparison of a two-point gap is noise. If you cannot afford five runs, you cannot afford the conclusion.
 
-The uncomfortable summary: I spent a year treating harness configuration as plumbing, a detail beneath the interesting question of which model to use. This week's evidence says the plumbing is most of the cost, a meaningful part of the accuracy, and enough of the ranking to flip the winner. The model is one input. The system is what you actually deploy.
+The uncomfortable summary: I spent a year treating harness configuration as plumbing, a detail beneath the question of which model to use. This week's evidence says the plumbing is most of the cost, a meaningful part of the accuracy, and enough of the ranking to flip the winner. The model is one input. The system is what you actually deploy.
