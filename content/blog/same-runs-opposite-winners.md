@@ -82,3 +82,7 @@ The practical translation of all this for a team shipping agents into an enterpr
 **Run the task more than once.** Repeated runs of a single agent task average a 10-point standard deviation, and runs landing on identical scores can differ by roughly 9× in token usage. A single-run comparison of a two-point gap is noise wearing a confidence interval it never computed.
 
 The uncomfortable framing is that the industry spent two years arguing about which model to use and shipped the answer this week in release notes about IAM and network policy. The model is one input to a system. The system is what you deploy, what you govern, and what you pay for.
+
+## If this is the work in front of you
+
+If you are shipping agents into an enterprise and want to work through this layer deliberately rather than by trial and error, I teach [Build AI Agents for Enterprises](https://maven.com/skanda/ai-agents-enterprises). Everyone teaches you to build an agent. Almost no one teaches you to make it reliable in production.
