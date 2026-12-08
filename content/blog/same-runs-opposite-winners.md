@@ -1,78 +1,84 @@
 ---
-title: "Same Runs, Opposite Winners: Your Coding-Agent Leaderboard Is Measuring the Harness"
+title: "The Harness Is the Product: Enterprise Agents Grew a Runtime This Week"
 date: "2026-12-07"
-summary: "Four papers in one week show that coding-agent leaderboards measure the harness, the step limit and the scoring rule, not the model - and that the same runs can name opposite winners."
+summary: "AWS gave every agent its own IAM identity. Microsoft made network egress a boundary the platform enforces outside the agent. Neither is a model announcement."
 tags: ["agents", "evals", "infrastructure"]
 ---
 
-I picked a coding model off a leaderboard two weeks ago, wired it into our internal repair loop, and watched it lose to the model it had supposedly beaten by twenty points. I assumed I had misconfigured something. I had not. I had read a number that was never about the model.
+Two hyperscaler announcements landed this week and neither of them was about a model.
 
-Four papers landed in the first week of December that explain what I read. All four say the same thing: an agent's score is a joint property of the model, the scaffold around it, the step budget, and the scoring rule. Every leaderboard I use collapses those into one integer and calls it "the model."
+AWS gave every AI agent its own IAM identity. Microsoft made network egress a control the platform enforces outside the agent's sandbox. Read those two sentences again with the marketing stripped off: neither is a capability announcement. Both are admissions about where the difficulty actually sits.
 
-Here is what they found, and what I am changing.
+The agent is not the hard part anymore. Building one is a weekend project. The runtime around it — identity, network boundary, session lifecycle, cost per finished task — is the part that decides whether it ever reaches production, and this week the platforms started shipping that layer openly.
 
-## The same runs picked two different winners
+## A tool list is not a network boundary
 
-The cleanest demonstration is a pre-registered study by Amit Singh Bhatti and Vishal Vaddina, [Same Runs, Different Winner](https://arxiv.org/abs/2612.06816). They stopped GPT-5.4-mini and MiniMax-M3 at a real 30-step limit on 150 held-out SWE-bench Verified tasks, under two different agent harnesses, and graded *the identical transcripts* two ways.
+The clearest statement in either announcement is a line from Microsoft's Foundry blog: *"A tool list isn't a network boundary. Agent code can start a subprocess, a library can follow a redirect, and generated code can call anything."*
 
-Completion-only scoring is what the SWE-bench leaderboard chart does: a task counts as solved at a step limit only if the agent submitted a passing answer inside it. The other rule asks whether the code left behind when the agent ran out of steps passes the hidden tests.
+That sentence is an accurate description of every agent harness built on good intentions and a tool allowlist. You restrict which functions the model can call and feel governed. Then the agent writes code, the code follows a redirect, and the request leaves from a host nobody allowlisted.
 
-The two rules named **opposite winners**. Completion-only put GPT-5.4-mini ahead by 22 and 32 points across the two harnesses. Grading the stopped state put MiniMax-M3 ahead by 13 and 20. All four 95% intervals excluded zero, and the flip survived dropping 93 tasks where MiniMax-M3 had read outside copies of the code.
+So network egress controls for hosted agents went [generally available at Ignite 2026](https://devblogs.microsoft.com/foundry/hosted-agents-foundry-agent-service-ignite-2026/). The mechanism matters more than the feature: you attach an ordered rule list to an agent — allow or deny hosts, inject headers, or route through your own gateway — and Foundry enforces it *outside the agent's sandbox, before requests reach their destination*. If a policy cannot be evaluated, the request is denied.
 
-The mechanism is simple: an agent that runs out of steps still leaves a working diff more often than you would guess, and completion-only scores that as a zero. It is not a small correction — across five models in long runs, completion-only understated every model at a 10-step limit by 16 to 52 points on terminus-2, and the step limit itself reordered the pair.
+That is the architectural admission. Governance the agent's own code participates in is not governance. It has to sit somewhere the agent cannot reach.
 
-I had read those charts as model quality. They were answering a different question: who submits faster.
+Two details in the same post are worth stealing regardless of which cloud you run on. The migration path is Audit mode with a default of deny, which logs every request it *would* have blocked while letting it through — so the allowlist is built from real traffic rather than a guess — then flipped to Enforce. And running sessions keep the policy they started with, which means a policy change is a new agent version, not a live toggle.
 
-## The harness tax is on the invoice, not the scoreboard
+The scale numbers are the unglamorous half of the same story. Hosted agent sessions used to consume their own IP from your delegated subnet, which capped a /24 at roughly 250 concurrent sessions. Sessions now share subnet IPs while each still runs in its own VM-isolated sandbox, taking the planning estimate for a /24 to about 60,000. Idle timeout is now configurable from 2 minutes to 4 hours. Resilient long-running execution — recovery after a crash or redeploy — is generally available.
 
-[HarnessTax](https://arxiv.org/abs/2612.05657), from Melissa Pan, Shuo Yang, Negar Arabzadeh, Wei-Lin Chiang and Ion Stoica, runs eight models inside three production harnesses — Claude Code, Codex, and Pi — across SWE-bench Lite, Terminal-Bench 2.0 and 4.0, and Terminal-Bench Science 0.1.
+Those are not model improvements. They are the difference between a demo and something you can leave running.
 
-For a fixed model, the harness barely moved the success rate. It moved the bill enormously. With Claude Fable 5 on Terminal-Bench 4.0, Claude Code cost **2.1× what Pi cost with no statistically detectable difference in success**. Pi ships four tools and sits on the cost-success Pareto frontier on every benchmark they ran. Turning on subagents in Codex multiplied cost by **3.0×** on Terminal-Bench 2.0 without improving the success rate at all.
+## Identity per agent, because "the agent" was never one thing
 
-Where does the money go? The system prompt, the tool definitions, and accumulated context the harness re-sends on *every call* — including tools the model never invokes. That is rent, paid per token, on capabilities you are not using. My own config had eighteen tools mounted; the agent never calls four of them.
+AWS's parallel move is [IAM for agents](https://aws.amazon.com/blogs/security/aws-iam-now-gives-each-ai-agent-and-workload-its-own-identity-preview/), in preview: each agent and workload gets its own identity rather than borrowing a role from whatever host it runs on.
 
-## A cheaper model that costs more
+The mechanics are conventional and that is the point. A workload or agent starts on EKS, Bedrock AgentCore Runtime, or AgentCore Gateway; the service sends attestation facts to AWS STS; STS verifies them against a workload identity template — which can be scoped to one cluster, one production namespace, or one AgentCore Runtime — and returns a role session. CloudTrail records the workload identifier in `onBehalfOf.subject`.
 
-Watch the same trap reproduce at the model layer. In [his re:Invent testing](https://thenewstack.io/amazon-ergo-vs-chatgpt-astra/), The New Stack's tests on Amazon Ergo against GPT-6.2 Astra are a perfect miniature.
+Anyone who has debugged an incident through a shared service role knows why this matters. When twelve agents and a cron job all act as the same role, the audit log tells you that *something* deleted the bucket. Per-agent identity is what turns that into a name.
 
-Ergo's list price is a fraction of Astra's — $1 and $3 per million input and output tokens, against $8 and $40. On two of three test suites the two scored identically: 400/400 and 600/600. And Ergo still cost **more than twice as much to run** — $15.21 against $7.17 — because it burned 155 million input tokens where Astra used 7 million, across 211 turns where Astra needed 29. Wall time: about 101 minutes against 27.
+Alongside it, [AWS is pushing the same governed-runtime framing](https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/) across AgentCore and Greenlight, where customers approve rule changes the system proposes rather than writing every policy by hand. Again: the interesting engineering is in the control plane, not the model.
 
-Per-token price is not cost. Cost is turns times context times price, and the model that won on the price list lost by two on the invoice. Every estimate I have made from list pricing has been wrong the same way.
+## The bill is where the harness shows up first
 
-## Look-alike tools and the fields agents invent
+If the runtime layer is the product, cost is its most visible symptom.
 
-[A Harness Sensitivity Audit for Agent Benchmarks](https://arxiv.org/abs/2612.06911) — Rohith Nama and colleagues — changes one harness setting at a time, nineteen changes across seven categories, and reads task success alongside four behaviours: which tools the agent calls, whether its values come from data it actually saw, whether it re-checks failures, and whether it recovers missing data.
+[HarnessTax](https://arxiv.org/abs/2612.05657) ran eight models inside three production harnesses — Claude Code, Codex, and Pi — across SWE-bench Lite, Terminal-Bench 2.0 and 4.0, and Terminal-Bench Science 0.1. For a fixed model, the harness barely moved the success rate. It moved the bill enormously. On Terminal-Bench 4.0 with Claude Fable 5, Claude Code cost **2.1× what Pi cost with no statistically detectable difference in success**. Enabling subagents in Codex multiplied cost **3.0×** on Terminal-Bench 2.0 without improving success at all.
 
-Thirty look-alike tools, listed after the real ones, dropped success by up to 9 points — and by 24 points when shuffled in. Yet one model called the decoys in 40% of runs with no measurable loss. The same change, opposite verdicts, depending on the model.
+The money goes to the system prompt, the tool definitions, and accumulated context that the harness re-sends on *every call* — including definitions of tools the model never invokes. That is rent, paid per token, on capability you are not using.
 
-Then the number that should end the discussion: **agents filled in fields they could not possibly know in 94 to 100% of runs.** A short re-query rule recovered 57 to 70% of the success lost to transient empty tool results, beyond noise in two of three models.
+The same trap reproduces at the model layer, and AWS's own numbers make it easy to see. Amazon positions Ergo as one of the cheapest capable models available: [over 400 output tokens per second at $1 per million input tokens and $3 per million output tokens](https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/), against $8 and $40 for a frontier competitor. In [a hand-run comparison on three suites](https://thenewstack.io/amazon-ergo-vs-chatgpt-astra/), the two scored *identically* on two of them — 400/400 and 600/600 — and Ergo still cost more than twice as much to finish: $15.21 against $7.17, because it burned 155 million input tokens where the other model used 7 million, across 211 turns where the other needed 29.
 
-That is not a capability curve. It is a compliance behaviour that varies by scaffold, and never appeared in any accuracy table I sorted by.
+Per-token price is not cost. Cost is turns × context × price. A model that wins the price list by 8× lost the invoice by 2×.
 
-## The variance is bigger than the difference you are testing
+## And the benchmark number is measuring the harness too
 
-Here is why so many comparisons are statistically empty. [NovaHarness](https://arxiv.org/abs/2612.07186), from Ziyang He and Yong Hu, evolved financial agent harnesses and reported the diagnostic they had to build first: across repeated runs of the same task, scores averaged a **10-point standard deviation**, and runs that landed on *identical* scores differed in token usage by up to **9.24×**.
+The reason this stays invisible in vendor comparisons is that the headline metric is itself a harness artifact.
 
-Read that against a leaderboard separating models by two points. Ten points of noise means most of my "A beats B" conclusions were coin flips with a confidence interval I never computed. Their fix is worth stealing: test candidate changes in a randomized on/off pool instead of one at a time, which decided eight changes in 62.2% less time and takes evaluation from O(K) to roughly O(1).
+[Same Runs, Different Winner](https://arxiv.org/abs/2612.06816) is a pre-registered test that should reset how any step-limited leaderboard is read. Two models were stopped at a real 30-step limit on 150 held-out SWE-bench Verified tasks under two different harnesses, and the *identical transcripts* were graded two ways. Completion-only scoring — the rule the familiar SWE-bench chart uses — put GPT-5.4-mini ahead by 22 and 32 points. Scoring whether the code left behind at the step cap passes the hidden tests put MiniMax-M3 ahead by 13 and 20. All four 95% intervals excluded zero, and the flip survived dropping 93 tasks where one model read outside copies of the code.
 
-The same variance shows up in harness knobs. When Anthropic moved Claude Code's autocompact trigger to roughly 400K tokens from 967K in [version 2.1.334](https://thenewstack.io/claude-code-400k-autocompact/), Brian Scanlan at Fin A/B-tested more than 700 of the company's users: going from a 320K to a 500K trigger *raised* costs about 10% while halving compactions. One config value, a double-digit cost delta, no change to the model.
+One scoring rule, two opposite winners, same runs. The step limit alone reordered the pair, and completion-only understated every model at a 10-step cap by 16 to 52 points on terminus-2.
 
-## Self-improvement does not rescue you either
+## The ecosystem is already voting
 
-The most deflating paper of the week is [Waiting for Gödel](https://arxiv.org/abs/2612.06167). Anja Surina, Thomas Foster, Louis Kirsch and Edward Hughes separate the editor from the target it edits. Across five models and three benchmarks, self-modification improved validation performance every time, but the evolved editors did not consistently produce better edits than their starting counterparts, even when the experiment selected for editor advantage. They generated *fewer tokens per edit* — a real efficiency gain, not the same thing. The loop that is supposed to compound plateaus, and what looks like improvement is often an artifact of the prompt.
+If this were a research curiosity, the open-source ecosystem would not be converging where it is. The harness layer is where the gravity sits:
 
-## What this means for practitioners
+- [LangGraph](https://github.com/langchain-ai/langgraph) — 45,900 stars, positioned as "build resilient agents"
+- [OpenAI Agents SDK](https://github.com/openai/openai-agents-python) — 31,000 stars
+- [Strands Agents](https://github.com/strands-agents/sdk-python) — 9,400 stars, and the repository now resolves to `strands-agents/harness-sdk`
 
-I will keep using leaderboards; I will stop reading them as model rankings. Five things I have changed:
+That last one is the tell. AWS's own agent SDK renamed itself to *harness SDK*. Nobody renames a repository around a word they think is incidental.
 
-**Report the harness and step limit with every number.** A success rate without a scaffold and a budget is an anecdote with a percent sign. Now the config travels with every number I quote.
+## What to do about it
 
-**Grade where runs stop, not just where they submit.** That is the score a budget-limited deployment actually gets. If a vendor will not say how they handled timeouts, assume completion-only and discount.
+The practical translation of all this for a team shipping agents into an enterprise:
 
-**Measure cost per finished task, not per token.** HarnessTax and the Ergo numbers converge: turns and context dominate. I now log cost per resolved task, and the ranking inverts almost every time.
+**Put the boundary outside the agent.** If your governance is a tool allowlist the agent's code can route around, you have documentation, not a boundary. Egress control, identity, and policy belong in a layer the agent cannot modify.
 
-**Audit your tool surface.** Every tool definition is re-sent on every call. Eighteen tools where four will do is a standing tax on every request, and the decoys suggest the extra surface costs accuracy too, not just money.
+**Give each agent an identity.** Shared service roles make incidents unattributable. Per-agent identity is what makes an audit log answer "which agent did this."
 
-**Run the task five times before believing a delta.** Ten points of standard deviation means a single-run comparison of a two-point gap is noise. If you cannot afford five runs, you cannot afford the conclusion.
+**Measure cost per finished task, not per token.** Both the harness study and the Ergo comparison point the same direction: turns and re-sent context dominate. Rank your options on cost per resolved task and the ordering changes.
 
-The uncomfortable summary: I spent a year treating harness configuration as plumbing, a detail beneath the question of which model to use. This week's evidence says the plumbing is most of the cost, a meaningful part of the accuracy, and enough of the ranking to flip the winner. The model is one input. The system is what you actually deploy.
+**Stop reading leaderboards as model rankings.** A success rate without a scaffold, a step budget, and a scoring rule is an anecdote with a percent sign.
+
+**Run the task more than once.** Repeated runs of a single agent task average a 10-point standard deviation, and runs landing on identical scores can differ by roughly 9× in token usage. A single-run comparison of a two-point gap is noise wearing a confidence interval it never computed.
+
+The uncomfortable framing is that the industry spent two years arguing about which model to use and shipped the answer this week in release notes about IAM and network policy. The model is one input to a system. The system is what you deploy, what you govern, and what you pay for.
