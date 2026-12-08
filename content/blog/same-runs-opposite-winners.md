@@ -45,7 +45,7 @@ If the runtime layer is the product, cost is its most visible symptom.
 
 The money goes to the system prompt, the tool definitions, and accumulated context that the harness re-sends on *every call* — including definitions of tools the model never invokes. That is rent, paid per token, on capability you are not using.
 
-The same trap reproduces at the model layer, and AWS's own numbers make it easy to see. Amazon positions Ergo as one of the cheapest capable models available: [over 400 output tokens per second at $1 per million input tokens and $3 per million output tokens](https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/), against $8 and $40 for a frontier competitor. In [a hand-run comparison on three suites](https://thenewstack.io/amazon-ergo-vs-chatgpt-astra/), the two scored *identically* on two of them — 400/400 and 600/600 — and Ergo still cost more than twice as much to finish: $15.21 against $7.17, because it burned 155 million input tokens where the other model used 7 million, across 211 turns where the other needed 29.
+The same trap reproduces at the model layer, and AWS's own numbers make it easy to see. Amazon positions Ergo as one of the cheapest capable models available: [over 400 output tokens per second at $1 per million input tokens and $3 per million output tokens](https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/), against $8 and $40 for a frontier competitor. In [a hand-run comparison on three suites](https://thenewstack.io/amazon-ergo-vs-chatgpt-astra/), the two scored *identically* on two of them — 400/400 and 600/600 — and Ergo still cost more than twice as much to finish: $15.21 against $7.17, because it burned 155 million input tokens where the other model used 7 million — 21× as many. In the first test alone it needed 211 turns where the other needed 29.
 
 Per-token price is not cost. Cost is turns × context × price. A model that wins the price list by 8× lost the invoice by 2×.
 
@@ -61,7 +61,7 @@ One scoring rule, two opposite winners, same runs. The step limit alone reordere
 
 If this were a research curiosity, the open-source ecosystem would not be converging where it is. The harness layer is where the gravity sits:
 
-- [LangGraph](https://github.com/langchain-ai/langgraph) — 45,900 stars, positioned as "build resilient agents"
+- [LangGraph](https://github.com/langchain-ai/langgraph) — roughly 46,000 stars, positioned as "build resilient agents"
 - [OpenAI Agents SDK](https://github.com/openai/openai-agents-python) — 31,000 stars
 - [Strands Agents](https://github.com/strands-agents/sdk-python) — 9,400 stars, and the repository now resolves to `strands-agents/harness-sdk`
 
