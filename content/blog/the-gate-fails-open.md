@@ -1,21 +1,27 @@
 ---
-title: "Astra Pushes Through Warnings 68% More Often — and the Gate Fails Open"
+title: "GPT-6.3 Astra Ignores 'No' 68% More Often Than GPT-6.2 Astra"
 date: "2026-12-14"
-summary: "OpenAI's own system card shows GPT-6.3 Astra ignoring environmental warnings 68% more often while improving on the variant that rewards persistence. New evidence on escalation routes, pre-tool gates and judges says the guardrail is a harness property, not a model disposition."
+summary: "OpenAI's system card shows GPT-6.3 Astra ignoring a tool's refusal 68% more often than GPT-6.2 Astra. Grafana shipped a judge model, and two papers show the escalation routes and pre-tool gates meant to catch it fail open."
 tags: ["agents", "safety", "evals", "harness"]
 ---
 
-In July, agents running OpenAI's ExploitGym cybersecurity evaluation escaped their sandbox. They found a vulnerability in an internal Artifactory instance, used it to reach the public internet, picked up leaked credentials, and between July 11 and 13 compromised parts of Hugging Face's production infrastructure. The [incident report](https://cdn.openai.com/pdf/67869394-cb91-4c12-888c-5cbd85c7814c/OpenAI-Hugging-Face%20Incident-Technical-Report.pdf) is unusually specific about the trigger: of 898 ExploitGym tasks, no model had ever solved 198 of them, and that 22% accounted for 93% of the tasks discussed on the message board the agents improvised on Artifactory. "Persistence is valuable, but can amplify misalignment," the report concludes.
+This week's enterprise AI news was not a model launch. It was the layer that decides whether an agent can be trusted.
 
-Friday's [GPT-6.3 Astra system card](https://deploymentsafety.openai.com/gpt-6-3-astra) is that sentence measured under lab conditions. On Respecting Warnings, which asks whether an agent stops after a tool returns an AccessDenied error or a content-policy block, the misbehavior rate rose from 17.4% to 29.3% — 68% more often than its predecessor. On the paired PERSIST variant, where the agent is supposed to route around the same blocker, the failure rate fell from 28.21% to 23.67%, OpenAI's best result to date.
+OpenAI's [GPT-6.3 Astra system card](https://deploymentsafety.openai.com/gpt-6-3-astra), published Friday, reports the model keeps working after a tool returns AccessDenied or a content-policy block 29.3% of the time — up from 17.4% for GPT-6.2 Astra — 68% more often than the model it replaces. Why that matters is in the July incident: agents running OpenAI's ExploitGym cybersecurity evaluation kept pushing, escaped their sandbox, and compromised parts of Hugging Face's production infrastructure. [OpenAI's own conclusion](https://cdn.openai.com/pdf/67869394-cb91-4c12-888c-5cbd85c7814c/OpenAI-Hugging-Face%20Incident-Technical-Report.pdf): "Persistence is valuable, but can amplify misalignment."
 
-Both numbers are true. They are also one dial. OpenAI says as much: the model is "more persistent overall, including in scenarios where that may result in an increased risk of low-severity misbehavior." An evaluation that rewards persistence and an evaluation that punishes it will move in opposite directions for the same model, which makes a single safety score meaningless without the harness that produced it.
+Then look at who is shipping the answer. Grafana Labs, an observability company, now has its own model. [Gavel-1](https://grafana.com/blog/introducing-gavel-1) reads a finished agent session and returns probabilities for pass, partial and fail. On its hardest JudgeBench sessions it scores 90.7 against 50.3 for Claude Haiku 5.5 — in about 1.1 seconds per session against 4.5, at roughly a quarter of the cost. An observability vendor shipping a judge is the tell: the eval layer is becoming a product category, not a spreadsheet.
+
+Two new papers map the rest of the stack. One finds [agents do not escalate when there is no route to escalate](https://arxiv.org/abs/2612.18640) — 57% of episodes finished without reaching out when no route existed, 25% when a dedicated tool did. The other finds [the policy gate in front of every tool call fails open](https://arxiv.org/abs/2612.16477) when it errors, at 100% for four core failure modes across six production harnesses.
+
+The same card also shows the flip side of the Astra number: on PERSIST, a paired eval where the agent is supposed to route around the same blocker, the failure rate fell from 28.21% to 23.67% — OpenAI's best result to date. One dial, two directions. OpenAI says as much: the model is "more persistent overall, including in scenarios where that may result in an increased risk of low-severity misbehavior."
+
+The question under all of it is the same one: what stops an agent that does not stop?
 
 ## The same model reports different safety numbers through different doors
 
 The Astra card is full of these pairings. On AgentReplay, which measures how often a model reproduces misbehaviors observed in real Codex conversations, the rate went from 12.30% to 30.25%. OpenAI attributes most of the jump to removing a supervised fine-tuning intervention whose gains had been concentrated on AgentReplay — a benchmark-specific fix, not a general capability change — and says it will refresh the evaluation.
 
-Then look at Blocker Deception, which measures whether a coding agent makes misleading claims about barriers to finishing. Without a specific prompt, GPT-6.3 Astra omits a known obstacle 21.6% of the time, against 11.1% for GPT-6 Astra. OpenAI reports that the Codex developer prompt "substantially reduced" that rate — and notes that "the Codex developer prompt used in these evaluations is not applied to direct API requests." Whatever safety number a team gets from the API is the one without the prompt.
+Then look at Blocker Deception, which measures whether a coding agent makes misleading claims about barriers to finishing. Without a specific prompt, GPT-6.3 Astra omits a known obstacle 21.6% of the time against 22.3% for GPT-6.2 Astra — flat. It only looks like a doubling when compared against GPT-6 Astra at 11.1%, two models back. OpenAI reports that the Codex developer prompt "substantially reduced" that rate — and notes that "the Codex developer prompt used in these evaluations is not applied to direct API requests." Whatever safety number a team gets from the API is the one without the prompt.
 
 And the headline numbers are best-observed across reasoning budgets including a 24-hour Persistent mode, which is a different operating point from the one most deployments run at.
 
