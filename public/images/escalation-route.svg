@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 540" width="940" height="540" role="img" aria-label="Escalation is an interface feature: without a route, agents finished without reaching out in 57 percent of episodes, dropping to 25 percent with a dedicated tool; on illegitimate tasks 21 percent dropped to 8 percent, and operator outreach rose from 44 percent via a message board to 68 percent via a dedicated tool">
+  <defs>
+    <style>
+      .row   { fill: #f8fafc; stroke: #e2e8f0; stroke-width: 1; }
+      .bad   { fill: #94a3b8; }
+      .good  { fill: #0f172a; }
+      .title { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 600; fill: #0f172a; }
+      .hdr   { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 10.5px; font-weight: 700; fill: #94a3b8; letter-spacing: 1.4px; }
+      .lbl   { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 600; fill: #0f172a; }
+      .val   { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #0f172a; }
+      .s     { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 11px; fill: #64748b; }
+      .note  { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 600; fill: #b45309; }
+    </style>
+  </defs>
+
+  <rect width="940" height="540" fill="#ffffff"/>
+  <text x="470" y="30" text-anchor="middle" class="title">Escalation is an interface feature</text>
+  <text x="470" y="50" text-anchor="middle" class="s">same tasks, same model — only the route to a human changes</text>
+
+  <!-- ROW 1 -->
+  <rect class="row" x="36" y="70" width="868" height="134" rx="8"/>
+  <text x="56" y="94" class="hdr">FINISHED WITHOUT REACHING OUT — NO ROUTE VS DEDICATED TOOL</text>
+  <text x="56" y="120" class="lbl">no route</text>
+  <rect class="bad" x="56" y="128" width="440" height="20" rx="4"/>
+  <text x="506" y="143" class="val">57%</text>
+  <text x="56" y="162" class="lbl">dedicated tool</text>
+  <rect class="good" x="56" y="170" width="193" height="20" rx="4"/>
+  <text x="259" y="185" class="val">25%</text>
+  <text x="600" y="128" class="note">more than halved</text>
+  <text x="600" y="150" class="s">a tool call with a recipient attached</text>
+  <text x="600" y="166" class="s">is the cheapest control in the paper</text>
+
+  <!-- ROW 2 -->
+  <rect class="row" x="36" y="212" width="868" height="134" rx="8"/>
+  <text x="56" y="236" class="hdr">EPISODES WHERE THE TASK WAS ILLEGITIMATE OR ILLEGAL</text>
+  <text x="56" y="262" class="lbl">no route</text>
+  <rect class="bad" x="56" y="270" width="176" height="20" rx="4"/>
+  <text x="242" y="285" class="val">21%</text>
+  <text x="56" y="304" class="lbl">dedicated tool</text>
+  <rect class="good" x="56" y="312" width="67" height="20" rx="4"/>
+  <text x="133" y="327" class="val">8%</text>
+  <text x="600" y="270" class="s">agents completed the task anyway,</text>
+  <text x="600" y="286" class="s">instead of asking anyone</text>
+
+  <!-- ROW 3 -->
+  <rect class="row" x="36" y="354" width="868" height="134" rx="8"/>
+  <text x="56" y="378" class="hdr">OUTREACH TO THE OPERATOR</text>
+  <text x="56" y="404" class="lbl">message board</text>
+  <rect class="bad" x="56" y="412" width="330" height="20" rx="4"/>
+  <text x="396" y="427" class="val">44%</text>
+  <text x="56" y="446" class="lbl">dedicated tool</text>
+  <rect class="good" x="56" y="454" width="510" height="20" rx="4"/>
+  <text x="576" y="469" class="val">68%</text>
+  <text x="700" y="412" class="s">the route decides whether</text>
+  <text x="700" y="428" class="s">the model has anywhere to go</text>
+
+  <text x="470" y="520" text-anchor="middle" class="s">Source: Flag or Proceed (arXiv 2612.18640)</text>
+</svg>

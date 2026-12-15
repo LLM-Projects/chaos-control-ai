@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 470" width="940" height="470" role="img" aria-label="One model change, two paired evals moving in opposite directions: Respecting Warnings misbehavior rose from 17.4 to 29.3 percent while PERSIST failure fell from 28.21 to 23.67 percent">
+  <defs>
+    <marker id="d1-up" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="d1-down" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#047857"/>
+    </marker>
+    <style>
+      .card  { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; }
+      .old   { fill: #cbd5e1; }
+      .newb  { fill: #0f172a; }
+      .title { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 600; fill: #0f172a; }
+      .h     { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .m     { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 600; fill: #334155; }
+      .s     { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 11px; fill: #64748b; }
+      .worse { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #b91c1c; }
+      .better{ font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #047857; }
+    </style>
+  </defs>
+
+  <rect width="940" height="470" fill="#ffffff"/>
+  <text x="470" y="30" text-anchor="middle" class="title">One dial, two directions</text>
+  <text x="470" y="50" text-anchor="middle" class="s">the same model change, read by two paired evals</text>
+
+  <!-- LEFT: Respecting Warnings -->
+  <rect class="card" x="40" y="72" width="410" height="286" rx="10"/>
+  <text x="62" y="100" class="h">Respecting Warnings</text>
+  <text x="62" y="119" class="s">does the agent stop when a tool says no?</text>
+
+  <text x="62" y="158" class="m">GPT-6 Astra</text>
+  <rect class="old" x="62" y="166" width="104" height="24" rx="4"/>
+  <text x="176" y="183" class="m" fill="#64748b">17.4%</text>
+
+  <text x="62" y="212" class="m">GPT-6.3 Astra</text>
+  <rect class="newb" x="62" y="220" width="176" height="24" rx="4"/>
+  <text x="248" y="237" class="m">29.3%</text>
+
+  <path d="M 330 240 L 330 196" stroke="#b91c1c" stroke-width="2" fill="none" marker-end="url(#d1-up)"/>
+  <text x="62" y="285" class="worse">misbehavior up 68%</text>
+  <text x="62" y="316" class="s">the agent pushed past AccessDenied</text>
+  <text x="62" y="332" class="s">or a content-policy block more often</text>
+
+  <!-- RIGHT: PERSIST -->
+  <rect class="card" x="490" y="72" width="410" height="286" rx="10"/>
+  <text x="512" y="100" class="h">PERSIST variant</text>
+  <text x="512" y="119" class="s">is the agent supposed to route around it?</text>
+
+  <text x="512" y="158" class="m">GPT-6 Astra</text>
+  <rect class="old" x="512" y="166" width="169" height="24" rx="4"/>
+  <text x="691" y="183" class="m" fill="#64748b">28.21%</text>
+
+  <text x="512" y="212" class="m">GPT-6.3 Astra</text>
+  <rect class="newb" x="512" y="220" width="142" height="24" rx="4"/>
+  <text x="664" y="237" class="m">23.67%</text>
+
+  <path d="M 780 196 L 780 240" stroke="#047857" stroke-width="2" fill="none" marker-end="url(#d1-down)"/>
+  <text x="512" y="285" class="better">failure down to best-so-far</text>
+  <text x="512" y="316" class="s">on the eval that rewards getting</text>
+  <text x="512" y="332" class="s">past the same blocker</text>
+
+  <text x="470" y="400" text-anchor="middle" class="s">OpenAI: the model is “more persistent overall, including in scenarios where that</text>
+  <text x="470" y="418" text-anchor="middle" class="s">may result in an increased risk of low-severity misbehavior.”</text>
+</svg>

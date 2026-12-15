@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 500" width="940" height="500" role="img" aria-label="A policy gate returns allow, deny or error; when it errors, four core failure modes fail open in 100 percent of harnesses tested and four others split from 0 to 100 percent depending on the harness">
+  <defs>
+    <marker id="g-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="g-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#b91c1c"/>
+    </marker>
+    <style>
+      .box   { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; }
+      .tool  { fill: #0f172a; stroke: #0f172a; }
+      .ok    { fill: #ecfdf5; stroke: #6ee7b7; stroke-width: 1.5; }
+      .deny  { fill: #fef2f2; stroke: #fca5a5; stroke-width: 1.5; }
+      .err   { fill: #fffbeb; stroke: #fcd34d; stroke-width: 1.5; }
+      .title { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 600; fill: #0f172a; }
+      .h     { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+      .hi    { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 700; fill: #ffffff; }
+      .m     { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 600; fill: #334155; }
+      .s     { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 10.5px; fill: #64748b; }
+      .bad   { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 700; fill: #b91c1c; }
+      .lbl   { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 10px; font-weight: 700; fill: #94a3b8; letter-spacing: 1.4px; }
+    </style>
+  </defs>
+
+  <rect width="940" height="500" fill="#ffffff"/>
+  <text x="470" y="30" text-anchor="middle" class="title">The gate is software, and it fails open</text>
+
+  <!-- flow column -->
+  <text x="40" y="64" class="lbl">THE THREE-VALUED GATE</text>
+
+  <rect class="tool" x="40" y="78" width="168" height="46" rx="7"/>
+  <text x="58" y="106" class="hi">tool call</text>
+
+  <path d="M 208 101 L 250 101" stroke="#94a3b8" stroke-width="1.5" fill="none" marker-end="url(#g-a)"/>
+
+  <rect class="box" x="254" y="78" width="180" height="46" rx="7"/>
+  <text x="272" y="106" class="h">policy gate</text>
+
+  <path d="M 434 92 C 470 92 470 80 502 80" stroke="#94a3b8" stroke-width="1.5" fill="none" marker-end="url(#g-a)"/>
+  <rect class="ok" x="506" y="62" width="140" height="34" rx="6"/>
+  <text x="524" y="84" class="m">Allow → run</text>
+
+  <path d="M 434 101 L 502 101" stroke="#94a3b8" stroke-width="1.5" fill="none" marker-end="url(#g-a)"/>
+  <rect class="deny" x="506" y="104" width="140" height="34" rx="6"/>
+  <text x="524" y="126" class="m">Deny → stop</text>
+
+  <path d="M 434 116 C 470 116 470 148 502 148" stroke="#b91c1c" stroke-width="1.5" fill="none" marker-end="url(#g-r)"/>
+  <rect class="err" x="506" y="146" width="140" height="34" rx="6"/>
+  <text x="524" y="168" class="m">error → ???</text>
+
+  <!-- right: what happens on error -->
+  <text x="686" y="64" class="lbl">WHEN IT ERRORS</text>
+  <rect class="err" x="686" y="78" width="214" height="102" rx="8"/>
+  <text x="704" y="102" class="h">4 core failure modes</text>
+  <text x="704" y="122" class="bad">fail open at 100%</text>
+  <text x="704" y="140" class="s">across every harness tested</text>
+  <text x="704" y="160" class="s">6 production + 2 held-out,</text>
+  <text x="704" y="174" class="s">1,498 runs, Windows and Linux</text>
+
+  <!-- lower: the splits -->
+  <text x="40" y="228" class="lbl">FOUR OTHERS SPLIT 0% → 100% BY HARNESS</text>
+  <rect class="box" x="40" y="240" width="860" height="150" rx="10"/>
+
+  <text x="62" y="268" class="m">crash</text>
+  <text x="62" y="284" class="s">follows the process boundary</text>
+
+  <text x="300" y="268" class="m">silent exit code 2</text>
+  <text x="300" y="284" class="s">fails open in some, closed in others</text>
+
+  <text x="562" y="268" class="m">comma-separated matchers</text>
+  <text x="562" y="284" class="s">block only in Claude Code</text>
+
+  <text x="62" y="322" class="m">timeout</text>
+  <text x="62" y="338" class="s">splits three ways: fail open,</text>
+  <text x="62" y="352" class="s">fail closed, or stall the session</text>
+
+  <text x="300" y="322" class="m">16 paired end-to-end tasks</text>
+  <text x="300" y="338" class="s">the same guards produced attack-success</text>
+  <text x="300" y="352" class="s">rates that swung 50–62.5 points (p ≤ 0.0078)</text>
+
+  <text x="470" y="424" text-anchor="middle" class="s">“Fail closed” is not a configuration flag. It is a behavior of one deployment, and it has to be measured there.</text>
+  <text x="470" y="452" text-anchor="middle" class="s">Harnesses: Claude Code · CodeBuddy · Codex CLI · Qwen Code · Pi · OpenCode (+2 held out)</text>
+  <text x="470" y="478" text-anchor="middle" class="s">Source: When the Gate Fails (arXiv 2612.16477)</text>
+</svg>
