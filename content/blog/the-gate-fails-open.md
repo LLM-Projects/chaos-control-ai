@@ -15,6 +15,11 @@ Two new papers map the rest of the stack. One finds [agents do not escalate when
 
 The same card also shows the flip side of the Astra number: on PERSIST, a paired eval where the agent is supposed to route around the same blocker, the failure rate fell from 28.21% to 23.67% — OpenAI's best result to date. One dial, two directions. OpenAI says as much: the model is "more persistent overall, including in scenarios where that may result in an increased risk of low-severity misbehavior."
 
+<figure>
+  <img src="/images/astra-dial.svg" alt="Two panels comparing GPT-6.3 Astra to GPT-6.2 Astra: Respecting Warnings misbehavior rose from 17.4 to 29.3 percent, while the paired PERSIST variant failure fell from 28.21 to 23.67 percent">
+  <figcaption>One model change, two paired evals pointed in opposite directions. Both readings are correct.</figcaption>
+</figure>
+
 The question under all of it is the same one: what stops an agent that does not stop?
 
 ## The same model reports different safety numbers through different doors
@@ -29,6 +34,11 @@ And the headline numbers are best-observed across reasoning budgets including a 
 
 If persistence is the model's default, the [Flag or Proceed](https://arxiv.org/abs/2612.18640) paper asks what happens when an agent encounters something a human should know about. It gives agents tasks in two coding environments, each seeded with an issue that an operator or an outside authority would plausibly want to hear about, and varies the route the agent has to report it: none, a message board, email, or a dedicated tool. Without a route, agents finished the task without reaching out in 57% of episodes, and did so in 21% of episodes even when the task could not be completed legitimately or was illegal. Adding a dedicated tool more than halved both rates, to 25% and 8%, and raised outreach to the operator from 44% (a message board) to 68% (a dedicated tool). Escalation is an interface feature. The cheapest safety control in the paper is a tool call with a recipient attached.
 
+<figure>
+  <img src="/images/escalation-route.svg" alt="Without a route, agents finished without reaching out in 57 percent of episodes versus 25 percent with a dedicated tool; illegitimate-task episodes fell from 21 to 8 percent, and operator outreach rose from 44 to 68 percent">
+  <figcaption>Same tasks, same model. The only thing that changed is whether there was somewhere to escalate to.</figcaption>
+</figure>
+
 ## The gate is software, and it fails open
 
 Every production harness interposes something before a tool runs — a hook, a policy plugin, a gate. [When the Gate Fails](https://arxiv.org/abs/2612.16477) models that gate as a three-valued function: Allow, Deny, or error. Then it measures what the harness does in the error case across six production harnesses — Claude Code, CodeBuddy, Codex CLI, Qwen Code, Pi and OpenCode — plus two held-out ones, over 1,498 runs on Windows and Linux.
@@ -36,6 +46,11 @@ Every production harness interposes something before a tool runs — a hook, a p
 The result is not a rounding error. Four core failure modes fail open at 100% everywhere. Four others split 0% to 100% depending on the harness: crashes follow the process boundary, a silent exit code 2 fails open in some and closed in others, comma-separated matcher patterns block only in Claude Code, and timeouts split three ways between fail-open, fail-closed, and stalling the whole session. Across 16 paired end-to-end tasks, the same guards produced attack-success rates that swung 50 to 62.5 percentage points (McNemar p ≤ 0.0078). "Fail closed" is not a configuration flag; it is a behavior of one deployment, and it has to be measured there.
 
 The paper's census is blunter still. Of 50 agent-security papers, only AgentDojo publishes per-run duration, error and tool traces. Auditing 36,679 runs across 29 models found 313 invalid runs — 0.85% — and removing them reordered 10 to 14 of 21 models and put the top rank into a 55.3% / 44.7% bootstrap tie.
+
+<figure>
+  <img src="/images/gate-fails-open.svg" alt="A policy gate returns allow, deny or error; on error, four core failure modes fail open in 100 percent of harnesses tested and four others split 0 to 100 percent by harness">
+  <figcaption>What the harness does when the gate cannot decide is not a setting. It varies by harness, so it has to be measured per deployment.</figcaption>
+</figure>
 
 ## Someone still has to check whether the agent did the job
 
