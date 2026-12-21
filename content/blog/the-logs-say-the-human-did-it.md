@@ -1,7 +1,7 @@
 ---
 title: "Whatever the Agent Does, the Human Did, According to the Logs"
 date: "2026-12-21"
-summary: "47% of enterprises surveyed give agents the same or broader permissions than the employee. Most cannot explain why an action was allowed, and the credential keeps working after the task ends."
+summary: "One topic, not a roundup: a vendor survey of 101 enterprise security buyers, an a16z survey of 100 CISOs and 1Password's chief product officer describe agents running on standing human credentials; four arXiv papers and NVIDIA Labs' NOCA propose the same fix — short-lived, per-action authority."
 tags: ["agents", "identity", "security", "enterprise"]
 ---
 
@@ -23,7 +23,7 @@ A paper posted on 14 December gives the same problem a name and a clock. [A Life
 
 1Password ships the pattern rather than describing it: in its integration with Meta's Muse, the assistant reaches a login, 1Password fills the credential, and the secret never enters the model's context.
 
-NVIDIA Labs published the architecture version on 17 December. [NOCA](https://arxiv.org/abs/2612.29645) separates the proposal from the authority: the model proposes plans, actions and completion assessments, and a task runtime outside the model decides which proposals take effect. Provider and tool credentials stay on the host, and the agent reaches its target only through authenticated controllers. 90.8% mean partial credit on the 360-task OSWorld 1.0 suite, and first among the leaderboard entries it reviewed by mean partial score on OSWorld 2.1 at 83.0%. The code is [on GitHub](https://github.com/NVIDIA/NOCA) under Apache-2.0, at 4,853 stars as of 21 December.
+NVIDIA Labs published the architecture version on 17 December. [NOCA](https://arxiv.org/abs/2612.29645) separates the proposal from the authority: the model proposes plans, actions and completion assessments, and a task runtime outside the model decides which proposals take effect. Provider and tool credentials stay on the host, and the agent reaches its target only through authenticated controllers. 90.8% mean partial credit on the 360-task OSWorld 1.0 suite, and first among the leaderboard entries it reviewed by mean partial score on OSWorld 2.1 at 83.0%. The code is [on GitHub](https://github.com/NVIDIA/NOCA) under Apache-2.0, at more than 5,000 stars as of 21 December.
 
 [AuTHENA](https://arxiv.org/abs/2612.19981), posted on 12 December, starts from the same defect — "deployed systems commonly hand agents the user's full credentials" — and arrives at the same place from a different direction. Agents hold no long-lived cryptographic keys. Each one acts with a short-lived OAuth scope token carrying a machine-readable description of what the user authorized, bound to the user and the operator, with zero-knowledge proofs where the scope itself is sensitive. It runs on existing OAuth 2.0 token machinery, Rich Authorization Requests and Demonstrating Proof of Possession, rather than a new protocol.
 
