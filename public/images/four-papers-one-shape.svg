@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 500" width="940" height="500" role="img" aria-label="Four papers in five days converging on the same design: AuTHENA on 12 December, Lifecycle Assurance on 14 December, NVIDIA NOCA and CapProof on 17 December — a capability issued for one action, attenuated, leased and logged, then expired, instead of a credential provisioned once and left switched on">
+  <defs>
+    <marker id="fs-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/>
+    </marker>
+    <style>
+      .title { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 600; fill: #0f172a; }
+      .s     { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 10.5px; fill: #64748b; }
+      .h     { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+      .date  { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 700; fill: #b45309; }
+      .dot   { fill: #0f172a; }
+      .cap   { fill: #0f172a; }
+      .ci    { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 700; fill: #ffffff; }
+      .ghost { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+      .gi    { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 600; fill: #64748b; }
+      .lane  { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 10px; font-weight: 700; fill: #94a3b8; letter-spacing: 1.4px; }
+    </style>
+  </defs>
+
+  <rect width="940" height="500" fill="#ffffff"/>
+  <text x="470" y="30" text-anchor="middle" class="title">One shape, four papers in five days</text>
+
+  <!-- timeline -->
+  <line x1="60" y1="118" x2="880" y2="118" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <circle class="dot" cx="130" cy="118" r="6"/>
+  <text x="130" y="100" text-anchor="middle" class="date">12 Dec</text>
+  <text x="130" y="146" text-anchor="middle" class="h">AuTHENA</text>
+  <text x="130" y="163" text-anchor="middle" class="s">short-lived OAuth scope</text>
+  <text x="130" y="177" text-anchor="middle" class="s">tokens, no long-lived keys</text>
+
+  <circle class="dot" cx="350" cy="118" r="6"/>
+  <text x="350" y="100" text-anchor="middle" class="date">14 Dec</text>
+  <text x="350" y="146" text-anchor="middle" class="h">Lifecycle assurance</text>
+  <text x="350" y="163" text-anchor="middle" class="s">proof of decommissioning,</text>
+  <text x="350" y="177" text-anchor="middle" class="s">certified horizon</text>
+
+  <circle class="dot" cx="560" cy="118" r="6"/>
+  <text x="560" y="100" text-anchor="middle" class="date">17 Dec</text>
+  <text x="560" y="146" text-anchor="middle" class="h">NVIDIA NOCA</text>
+  <text x="560" y="163" text-anchor="middle" class="s">proposal and authority</text>
+  <text x="560" y="177" text-anchor="middle" class="s">separated</text>
+
+  <circle class="dot" cx="780" cy="118" r="6"/>
+  <text x="780" y="100" text-anchor="middle" class="date">17 Dec</text>
+  <text x="780" y="146" text-anchor="middle" class="h">CapProof</text>
+  <text x="780" y="163" text-anchor="middle" class="s">authority laundering,</text>
+  <text x="780" y="177" text-anchor="middle" class="s">a lease per action</text>
+
+  <!-- shared design -->
+  <text x="58" y="232" class="lane">WHAT THEY ALL BUILD</text>
+  <rect class="cap" x="58" y="248" width="188" height="46" rx="7"/>
+  <text x="152" y="276" text-anchor="middle" class="ci">capability per action</text>
+
+  <path d="M 250 271 L 288 271" stroke="#94a3b8" stroke-width="1.5" fill="none" marker-end="url(#fs-a)"/>
+  <rect class="cap" x="292" y="248" width="150" height="46" rx="7"/>
+  <text x="367" y="276" text-anchor="middle" class="ci">attenuated</text>
+
+  <path d="M 446 271 L 484 271" stroke="#94a3b8" stroke-width="1.5" fill="none" marker-end="url(#fs-a)"/>
+  <rect class="cap" x="488" y="248" width="168" height="46" rx="7"/>
+  <text x="572" y="276" text-anchor="middle" class="ci">leased &amp; logged</text>
+
+  <path d="M 660 271 L 698 271" stroke="#94a3b8" stroke-width="1.5" fill="none" marker-end="url(#fs-a)"/>
+  <rect class="cap" x="702" y="248" width="168" height="46" rx="7"/>
+  <text x="786" y="276" text-anchor="middle" class="ci">expires</text>
+
+  <!-- the default -->
+  <text x="58" y="340" class="lane">WHAT MOST TEAMS RUN</text>
+  <rect class="ghost" x="58" y="356" width="280" height="46" rx="7"/>
+  <text x="198" y="384" text-anchor="middle" class="gi">credential provisioned once</text>
+
+  <path d="M 342 379 L 380 379" stroke="#94a3b8" stroke-width="1.5" fill="none" marker-end="url(#fs-a)"/>
+  <rect class="ghost" x="384" y="356" width="252" height="46" rx="7"/>
+  <text x="510" y="384" text-anchor="middle" class="gi">left switched on</text>
+
+  <text x="470" y="450" text-anchor="middle" class="s">1Password ships the same pattern: in its integration with Meta's Muse the assistant reaches a login,</text>
+  <text x="470" y="466" text-anchor="middle" class="s">1Password fills the credential, and the secret never enters the model's context.</text>
+  <text x="470" y="490" text-anchor="middle" class="s">Sources: arXiv 2612.19981, 2612.22059, 2612.29645, 2612.28569</text>
+</svg>
