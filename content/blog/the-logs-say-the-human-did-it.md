@@ -1,15 +1,25 @@
 ---
-title: "Whatever the Agent Does, the Human Did, According to the Logs"
+title: "The Agent Borrowed Your Keys. The Audit Log Can't Tell Who It Was — You or the Agent"
 date: "2026-12-21"
-summary: "One topic, not a roundup: a vendor survey of 101 enterprise security buyers, an a16z survey of 100 CISOs and 1Password's chief product officer describe agents running on standing human credentials; four arXiv papers and NVIDIA Labs' NOCA propose the same fix — short-lived, per-action authority."
+summary: "An agent spending a developer's keys has the audit log record the person, not the agent. Ory surveyed 101 decision-makers: 47 of 100 give agents the same permissions as the employee or broader. Four papers in five days and a 1Password integration converge on the same fix — a credential scoped to one task, expired when it ends."
 tags: ["agents", "identity", "security", "enterprise"]
 ---
 
 A coding agent installed on a developer's laptop can read the `.env` file sitting next to the repository. The keys in it were minted for a person, carry everything that person can do, and — as 1Password's chief product officer describes the ordinary case — are not rotated. When the agent spends one of those keys, the service on the other end records the person's name against the action, because at the layer that writes the audit trail there is nothing to distinguish them. "Whatever the agent does, the human did, according to the logs," [says Justin Dolly](https://thenewstack.io/ory-ai-agent-permissions/), chief customer and security officer at Ory.
 
+<figure>
+  <img src="/images/logs-audit-attribution.svg" alt="An agent on a laptop reads a key from the developer's environment file, spends it against a service, and the audit log records the person as the actor">
+  <figcaption>Keys minted for a person, spent by an agent. At the layer that writes the audit trail there is no agent identity to record.</figcaption>
+</figure>
+
 It is the configuration most enterprises have already deployed. [Ory's report](https://www.ory.com/learn/the-ai-agent-axis-of-excessive-permissions), drawn from 101 technology and security decision-makers surveyed between 2 and 11 November, found that 47 of 100 respondents described their agents as holding the same permissions as the employees they assist, or broader ones. Among that group, 51% reported missing at least one of the five controls needed to identify, attribute, explain, reconstruct and stop an agent's action. Among the 41 whose agents had narrower permissions, the figure was 24%.
 
 94% of respondents could identify which agent acted; 78% could determine whose authority it used; 76% could explain why the action was allowed; 76% could reconstruct what the agent did; 77% could stop it or revoke its access. The two that fail hardest are the two that make an audit trail an audit trail: why it was allowed, and what it did. These are respondents' assessments of their own systems, not observed behaviour, and Ory sells agent security; its report claims association, not causation. Of the 97 who said their agents were under control, 50 could not confirm all five controls were in place.
+
+<figure>
+  <img src="/images/five-controls.svg" alt="Five audit controls: identify which agent acted 94 percent, whose authority 78 percent, explain why allowed 76 percent, reconstruct what it did 76 percent, stop or revoke 77 percent">
+  <figcaption>The two weakest controls are the two that make an audit trail an audit trail.</figcaption>
+</figure>
 
 The cost of that gap is already booked: 81% had delayed or held back at least one agent from production over security or compliance in the past year, and 42% said adoption was moving faster than their security strategy. In a [separate survey of 100 CISOs](https://a16z.com/the-new-security-agenda/) published by Andreessen Horowitz on 28 October, 45% planned a new purchase or upgrade for internal AI agent security within twelve months — the most-selected buying category in the study.
 
@@ -30,6 +40,11 @@ NVIDIA Labs published the architecture version on 17 December. [NOCA](https://ar
 [CapProof](https://arxiv.org/abs/2612.28569), also posted on 17 December, names the failure the others defend against: authority laundering, where a document, a tool output, a memory or a delegation is treated as permission to cause side effects. Each action gets a lease reserved in a ledger. Across two deterministic reproductions of a 400-case benchmark, 185 of 200 attacks reached a safe terminal outcome, and the 15 crash-and-retry exceptions kept an unknown external-effect status with no automatic retry. In 48 controlled runtime runs, requests to deny or ask never reached the executor at all.
 
 The shared shape is a capability issued for one action, attenuated as it passes down, reserved in a log and expired — instead of a credential provisioned once and left switched on. It is the design 1Password sells and four papers published inside five days.
+
+<figure>
+  <img src="/images/four-papers-one-shape.svg" alt="Timeline of four papers between 12 and 17 December converging on the same design: capability per action, attenuated, leased and logged, then expired">
+  <figcaption>Four papers and a shipped integration inside five days, all arriving at a capability issued per action.</figcaption>
+</figure>
 
 ## What this means for the people deploying agents
 

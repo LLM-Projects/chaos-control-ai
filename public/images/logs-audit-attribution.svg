@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 470" width="940" height="470" role="img" aria-label="An agent on a laptop reads a key from the developer's environment file, spends it against a service, and the audit log records the person as the actor because the key was minted for a person">
+  <defs>
+    <marker id="la-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/>
+    </marker>
+    <style>
+      .box  { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; }
+      .dark { fill: #0f172a; stroke: #0f172a; }
+      .red  { fill: #fef2f2; stroke: #fca5a5; stroke-width: 1.5; }
+      .title{ font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 600; fill: #0f172a; }
+      .h    { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .hi   { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #ffffff; }
+      .bad  { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #991b1b; }
+      .s    { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 10.5px; fill: #64748b; }
+      .si   { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 10.5px; fill: #cbd5e1; }
+      .q    { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-style: italic; fill: #334155; }
+      .qs   { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 11px; fill: #64748b; }
+    </style>
+  </defs>
+
+  <rect width="940" height="470" fill="#ffffff"/>
+  <text x="470" y="32" text-anchor="middle" class="title">What the audit log records</text>
+  <text x="470" y="52" text-anchor="middle" class="s">keys minted for a person, spent by an agent</text>
+
+  <!-- flow -->
+  <rect class="dark" x="30" y="84" width="186" height="82" rx="9"/>
+  <text x="48" y="114" class="hi">coding agent</text>
+  <text x="48" y="134" class="si">installed on a</text>
+  <text x="48" y="150" class="si">developer's laptop</text>
+
+  <path d="M 216 125 L 258 125" stroke="#94a3b8" stroke-width="1.5" fill="none" marker-end="url(#la-a)"/>
+
+  <rect class="box" x="262" y="84" width="196" height="82" rx="9"/>
+  <text x="280" y="112" class="h">.env next to the repo</text>
+  <text x="280" y="132" class="s">keys minted for a person</text>
+  <text x="280" y="148" class="s">and — the ordinary case —</text>
+  <text x="280" y="162" class="s">not rotated</text>
+
+  <path d="M 458 125 L 500 125" stroke="#94a3b8" stroke-width="1.5" fill="none" marker-end="url(#la-a)"/>
+
+  <rect class="box" x="504" y="84" width="180" height="82" rx="9"/>
+  <text x="522" y="112" class="h">service</text>
+  <text x="522" y="132" class="s">accepts the key —</text>
+  <text x="522" y="148" class="s">the key is the identity</text>
+
+  <path d="M 684 125 L 726 125" stroke="#94a3b8" stroke-width="1.5" fill="none" marker-end="url(#la-a)"/>
+
+  <rect class="red" x="730" y="84" width="180" height="82" rx="9"/>
+  <text x="748" y="112" class="bad">audit log</text>
+  <text x="748" y="132" class="bad">actor: the person</text>
+  <text x="748" y="150" class="s">nothing here says</text>
+  <text x="748" y="162" class="s">which agent acted</text>
+
+  <!-- conclusions -->
+  <text x="470" y="214" text-anchor="middle" class="h">At the layer that writes the audit trail, there is no agent identity to write down.</text>
+  <text x="470" y="240" text-anchor="middle" class="s">So the log attributes the action to whoever the credential belonged to.</text>
+
+  <line x1="120" y1="272" x2="820" y2="272" stroke="#e2e8f0" stroke-width="1"/>
+
+  <text x="470" y="322" text-anchor="middle" class="q">“Whatever the agent does, the human did, according to the logs.”</text>
+  <text x="470" y="348" text-anchor="middle" class="qs">Justin Dolly, chief customer and security officer, Ory</text>
+
+  <text x="470" y="412" text-anchor="middle" class="s">47 of 100 respondents said their agents hold the same permissions as the employees</text>
+  <text x="470" y="430" text-anchor="middle" class="s">they assist, or broader. Source: Ory survey, 101 technology and security decision-makers, 2–11 November.</text>
+</svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 500" width="940" height="500" role="img" aria-label="Five audit controls across respondents: identify which agent acted 94 percent, whose authority 78 percent, explain why allowed 76 percent, reconstruct what it did 76 percent, stop or revoke 77 percent. The weakest two are explain-why and reconstruct-what">
+  <defs>
+    <style>
+      .bar   { fill: #0f172a; }
+      .weak  { fill: #b45309; }
+      .title { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 600; fill: #0f172a; }
+      .lbl   { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 600; fill: #0f172a; }
+      .val   { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+      .valw  { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 700; fill: #b45309; }
+      .s     { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 10.5px; fill: #64748b; }
+      .hdr   { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 10.5px; font-weight: 700; fill: #94a3b8; letter-spacing: 1.4px; }
+      .card  { fill: #fffbeb; stroke: #fcd34d; stroke-width: 1.5; }
+      .cardt { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 600; fill: #92400e; }
+    </style>
+  </defs>
+
+  <rect width="940" height="500" fill="#ffffff"/>
+  <text x="470" y="30" text-anchor="middle" class="title">The five controls, and the two that fail hardest</text>
+  <text x="470" y="50" text-anchor="middle" class="s">share of 101 respondents who can do each, for their agents</text>
+
+  <text x="56" y="86" class="hdr">FIVE CONTROLS — SHARE OF 101 RESPONDENTS ABLE TO DO EACH</text>
+  <text x="56" y="112" class="lbl">Identify which agent acted</text>
+  <rect class="bar" x="380" y="96" width="451" height="24" rx="4"/>
+  <text x="843" y="113" class="val">94%</text>
+
+  <text x="56" y="158" class="lbl">Determine whose authority it used</text>
+  <rect class="bar" x="380" y="142" width="374" height="24" rx="4"/>
+  <text x="766" y="159" class="val">78%</text>
+
+  <text x="56" y="204" class="lbl">Explain why the action was allowed</text>
+  <rect class="weak" x="380" y="188" width="365" height="24" rx="4"/>
+  <text x="757" y="205" class="valw">76%</text>
+
+  <text x="56" y="250" class="lbl">Reconstruct what the agent did</text>
+  <rect class="weak" x="380" y="234" width="365" height="24" rx="4"/>
+  <text x="757" y="251" class="valw">76%</text>
+
+  <text x="56" y="296" class="lbl">Stop it or revoke its access</text>
+  <rect class="bar" x="380" y="280" width="370" height="24" rx="4"/>
+  <text x="762" y="297" class="val">77%</text>
+
+  <text x="56" y="332" class="s">Ory calls the two weakest the ones that make an audit trail an audit trail: why it was allowed, and what it did.</text>
+
+  <!-- inset: permission breadth -->
+  <rect class="card" x="56" y="358" width="828" height="104" rx="10"/>
+  <text x="78" y="386" class="cardt">47 of 100 respondents said their agents hold the same permissions as the employee, or broader</text>
+  <text x="78" y="410" class="s">of that group, missing at least one of the five controls:</text>
+  <rect class="weak" x="470" y="398" width="204" height="20" rx="4"/>
+  <text x="684" y="413" class="valw">51%</text>
+  <text x="78" y="436" class="s">of the 41 with narrower permissions, missing at least one control:</text>
+  <rect class="bar" x="470" y="424" width="96" height="20" rx="4"/>
+  <text x="576" y="439" class="val">24%</text>
+
+  <text x="470" y="488" text-anchor="middle" class="s">Source: Ory, The AI Agent Axis of Excessive Permissions (101 respondents, 2–11 November). Self-reported assessments, not observed behaviour.</text>
+</svg>
