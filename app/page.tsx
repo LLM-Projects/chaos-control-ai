@@ -1,4 +1,5 @@
 import Hero from "@/components/hero";
+import Course from "@/components/course";
 import WhatWeOffer from "@/components/what-we-offer";
 // import TeamLead from "@/components/team-lead";
 // import InThePress from "@/components/in-the-press";
@@ -11,6 +12,7 @@ export default function Home() {
   return (
     <main className="flex min-h-screen flex-col items-center">
       <Hero />
+      <Course />
       <WhatWeOffer />
       {/* <WhoWeWorkWith /> */}
       {/* <TeamLead />

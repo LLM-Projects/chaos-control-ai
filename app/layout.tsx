@@ -7,9 +7,9 @@ import Navbar from "@/components/navbar";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata = {
-  title: "Chaos Control AI - Transforming Ideas Into Reality",
+  title: "Chaos Control AI — AI agent education and automation",
   description:
-    "We help innovative companies build exceptional digital experiences that drive growth and create lasting impact.",
+    "We build AI agents that run in production and teach engineering teams to build, evaluate and monitor their own — including the course Build AI Agents for Enterprises.",
 };
 
 export default function RootLayout({

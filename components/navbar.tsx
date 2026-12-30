@@ -147,7 +147,8 @@ export default function Navbar() {
 function NavLinks({ isScrolled }: { isScrolled: boolean }) {
   return (
     <nav className="flex items-center space-x-8">
-      <NavLink href="/#services" isScrolled={isScrolled}>What We Offer</NavLink>
+      <NavLink href="/#course" isScrolled={isScrolled}>The course</NavLink>
+      <NavLink href="/#services" isScrolled={isScrolled}>What we do</NavLink>
       <NavLink href="/blog" isScrolled={isScrolled}>Blog</NavLink>
       <NavLink href="/#testimonials" isScrolled={isScrolled}>Testimonials</NavLink>
       <NavLink href="/#contact" isScrolled={isScrolled}>Contact</NavLink>
@@ -158,8 +159,11 @@ function NavLinks({ isScrolled }: { isScrolled: boolean }) {
 function MobileNavLinks({ closeMenu }: { closeMenu: () => void }) {
   return (
     <nav className="flex flex-col space-y-6">
+      <MobileNavLink href="/#course" onClick={closeMenu}>
+        The course
+      </MobileNavLink>
       <MobileNavLink href="/#services" onClick={closeMenu}>
-        What We Offer
+        What we do
       </MobileNavLink>
       <MobileNavLink href="/blog" onClick={closeMenu}>
         Blog

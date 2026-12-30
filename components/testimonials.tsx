@@ -13,9 +13,21 @@ export default function Testimonials() {
   const testimonials = [
     {
       quote:
-        "Fantastic service, our website was designed with the help of this company and turned out wonderful. Everything was very detailed and included all the necessary information I wanted to include.\n\nThe process was very efficient, from communication to production. I highly recommend them to anyone wanting to create a website.",
-      author: "Ann Wang",
-      role: "Customer",
+        "I am grateful for your course, as it has equipped me with the essential knowledge I absolutely needed to bring my PoC GenAI project at my organization to production-ready level.",
+      author: "Nataliya Portman",
+      role: "Senior Data Scientist · CBC/Radio-Canada",
+    },
+    {
+      quote:
+        "Really enjoyed this session. Great balance of theory and practical examples, with plenty of insights that can be applied right away. Thanks, Skanda Vivek, for an engaging and valuable learning experience!",
+      author: "Alfonso Leon Macedo",
+      role: "Application Engineer, BlackRock",
+    },
+    {
+      quote:
+        "Great AI cohort training offered by Skanda and it is very helpful for business owners who want to implement AI for their domain.",
+      author: "Mari",
+      role: "CEO, Samatva Wealth Management LLC",
     },
   ]
 
@@ -39,6 +51,9 @@ export default function Testimonials() {
     },
   }
 
+  const next = () => setCurrentTestimonial((i) => (i + 1) % testimonials.length)
+  const prev = () => setCurrentTestimonial((i) => (i - 1 + testimonials.length) % testimonials.length)
+
   return (
     <section id="testimonials" className="w-full py-20">
       <div className="container px-4 mx-auto">
@@ -56,10 +71,10 @@ export default function Testimonials() {
             TESTIMONIALS
           </motion.div>
           <motion.h2 variants={itemVariants} className="text-3xl md:text-4xl font-bold mb-4">
-            What Our Clients Say
+            What attendees say
           </motion.h2>
           <motion.p variants={itemVariants} className="max-w-2xl mx-auto text-muted-foreground">
-            Don't just take our word for it. Here's what our clients have to say about working with us.
+            Quotes from people who took the course.
           </motion.p>
         </motion.div>
 
@@ -73,20 +88,35 @@ export default function Testimonials() {
             <Quote className="w-20 h-20 text-primary" />
           </div>
 
-          <div className="relative overflow-hidden min-h-[200px]">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="text-center px-6"
-            >
-              <p className="text-xl md:text-2xl italic mb-8">"{testimonials[0].quote}"</p>
-              <div>
-                <p className="font-semibold text-lg">{testimonials[0].author}</p>
-                <p className="text-muted-foreground">{testimonials[0].role}</p>
-              </div>
-            </motion.div>
+          <div className="relative overflow-hidden min-h-[220px]">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={currentTestimonial}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
+                transition={{ duration: 0.35 }}
+                className="text-center px-6"
+              >
+                <p className="text-xl md:text-2xl italic mb-8">"{testimonials[currentTestimonial].quote}"</p>
+                <div>
+                  <p className="font-semibold text-lg">{testimonials[currentTestimonial].author}</p>
+                  <p className="text-muted-foreground">{testimonials[currentTestimonial].role}</p>
+                </div>
+              </motion.div>
+            </AnimatePresence>
           </div>
+
+          {testimonials.length > 1 && (
+            <div className="flex justify-center gap-4 mt-8">
+              <Button variant="outline" size="icon" onClick={prev} aria-label="Previous testimonial">
+                <ChevronLeft className="h-5 w-5" />
+              </Button>
+              <Button variant="outline" size="icon" onClick={next} aria-label="Next testimonial">
+                <ChevronRight className="h-5 w-5" />
+              </Button>
+            </div>
+          )}
         </motion.div>
       </div>
     </section>

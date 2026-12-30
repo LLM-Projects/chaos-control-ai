@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import Image from "next/image";
-
+import { Button } from "@/components/ui/button";
 
 export default function Hero() {
   const ref = useRef(null);
@@ -36,14 +36,23 @@ export default function Hero() {
         style={{ opacity, scale, y }}
         className="container relative z-10 flex flex-col items-center text-center space-y-8 px-4"
       >
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.1 }}
+          className="inline-block px-3 py-1 text-sm font-medium rounded-full bg-white/10 border border-white/20 text-white/80"
+        >
+          AI education &amp; automation
+        </motion.div>
+
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
           className="text-4xl md:text-6xl lg:text-7xl font-bold text-white tracking-tight"
         >
-          Transforming Ideas <br className="hidden md:block" />
-          Into <span className="text-[#23c45e]">Reality</span>
+          Teach the team. <br className="hidden md:block" />
+          Automate the <span className="text-[#23c45e]">work</span>.
         </motion.h1>
 
         <motion.p
@@ -52,30 +61,28 @@ export default function Hero() {
           transition={{ duration: 0.8, delay: 0.4 }}
           className="max-w-2xl text-lg md:text-xl text-white/80"
         >
-          We help companies and individual build exceptional digital experiences
-          that drive growth and create lasting impact.
+          We build AI agents that run in production — and teach engineering
+          teams to build, evaluate and monitor their own.
         </motion.p>
 
-        {/* <motion.div
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.6 }}
-          className="flex flex-col sm:flex-row gap-4 mt-8"
+          className="flex flex-col sm:flex-row gap-4 mt-4"
         >
-          <Button
-            size="lg"
-            className="bg-primary hover:bg-primary/90 text-primary-foreground"
-          >
-            Get Started
+          <Button asChild size="lg">
+            <a href="#course">The course</a>
           </Button>
           <Button
+            asChild
             size="lg"
             variant="outline"
-            className="border-white/20 text-white hover:bg-white/10"
+            className="border-white/20 bg-transparent text-white hover:bg-white/10 hover:text-white"
           >
-            Learn More
+            <a href="#contact">Book a working session</a>
           </Button>
-        </motion.div> */}
+        </motion.div>
       </motion.div>
 
       <motion.div

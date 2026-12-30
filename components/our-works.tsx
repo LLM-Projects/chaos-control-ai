@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import Image from "next/image";
 import { basePath } from "@/lib/basePath";
+import { course } from "@/lib/course";
 
 export default function OurWorks() {
   const ref = useRef(null);
@@ -43,19 +44,20 @@ export default function OurWorks() {
             variants={itemVariants}
             className="inline-block px-3 py-1 mb-4 text-sm font-medium rounded-full bg-primary/10 text-primary"
           >
-            OUR WORKS
+            SELECTED WORK
           </motion.div>
           <motion.h2
             variants={itemVariants}
             className="text-3xl md:text-4xl font-bold mb-4"
           >
-            Our Clients
+            Book, course and research
           </motion.h2>
           <motion.p
             variants={itemVariants}
             className="max-w-2xl mx-auto text-muted-foreground"
           >
-            We partner with organizations and individuals to deliver impactful digital solutions, from websites to marketing and technical consulting.
+            The public work: a production RAG book, a course on enterprise
+            agents, and a weekly research digest.
           </motion.p>
         </motion.div>
 
@@ -67,32 +69,25 @@ export default function OurWorks() {
         >
           <ProjectCard
             image="https://i.imgur.com/FO25NdC.png"
-            title="Music Do Re Mi"
-            url="https://musicdoremi.com"
-            platform="Website Creation"
-            description=""
-          />
-          <ProjectCard
-            image="https://imgur.com/rzy0Oy7.png"
-            title="YiFan Restaurant"
-            url=""
-            platform="Social Media Marketing"
-            description=""
-          />
-          <ProjectCard
-            image="https://imgur.com/mIEy8cT.png"
             title="Retrieval-Augmented Generation in Production with Haystack"
             url="https://learning.oreilly.com/library/view/retrieval-augmented-generation-in/9781098165161/"
-            platform="Technical Writing and Consulting"
+            platform="O'Reilly Media"
             description=""
           />
-          {/* <ProjectCard
-            image="/placeholder.svg?height=400&width=600"
-            title="Docs QA Bot🤖"
-            url="https://github.com/LLM-Projects/docs-qa-bot"
-            platform="Medium"
-            description="A streamlit app that enables users to interact with the uploaded PDF"
-          /> */}
+          <ProjectCard
+            image="https://i.imgur.com/84Qox3Q.png"
+            title={course.title}
+            url={course.url}
+            platform="Course"
+            description=""
+          />
+          <ProjectCard
+            image=""
+            title="The Week in Agents"
+            url="/blog"
+            platform="Weekly research"
+            description=""
+          />
         </motion.div>
       </div>
     </section>
@@ -113,16 +108,18 @@ function ProjectCard({
   description: string;
 }) {
   // Check if the image URL is external (starts with http or https)
-  const isExternalImage = image.startsWith('http');
-  
+  const isExternalImage = image.startsWith("http");
+
   const cardContent = (
-    <div className="relative aspect-video overflow-hidden rounded-xl">
-      <Image
-        src={isExternalImage ? image : `${basePath}${image || "/placeholder.svg"}`}
-        alt={title}
-        fill
-        className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
-      />
+    <div className="relative aspect-video overflow-hidden rounded-xl bg-gradient-to-br from-zinc-800 via-zinc-900 to-black">
+      {image ? (
+        <Image
+          src={isExternalImage ? image : `${basePath}${image || "/placeholder.svg"}`}
+          alt={title}
+          fill
+          className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+        />
+      ) : null}
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
       <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
         <h3 className="text-xl font-bold">{title}</h3>

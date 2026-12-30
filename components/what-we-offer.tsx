@@ -4,7 +4,8 @@ import type React from "react";
 
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import { Code, LineChart, Lightbulb, Rocket, Users, Cpu } from "lucide-react";
+import { Bot, GraduationCap, ShieldCheck, Wrench } from "lucide-react";
+import { course } from "@/lib/course";
 
 export default function WhatWeOffer() {
   const ref = useRef(null);
@@ -44,21 +45,20 @@ export default function WhatWeOffer() {
             variants={itemVariants}
             className="inline-block px-3 py-1 mb-4 text-sm font-medium rounded-full bg-primary/10 text-primary"
           >
-            WHAT WE OFFER
+            WHAT WE DO
           </motion.div>
           <motion.h2
             variants={itemVariants}
             className="text-3xl md:text-4xl font-bold mb-4"
           >
-            Comprehensive Solutions for Your Usecase
+            Education and automation for AI agents
           </motion.h2>
           <motion.p
             variants={itemVariants}
             className="max-w-2xl mx-auto text-muted-foreground"
           >
-            We provide end-to-end services to help you navigate the digital
-            landscape and achieve your goals with concrete ideas and up to date
-            technology.
+            Two halves of the same problem: getting an agent to work in
+            production, and teaching your team to keep it working.
           </motion.p>
         </motion.div>
 
@@ -69,24 +69,25 @@ export default function WhatWeOffer() {
           className="grid grid-cols-1 md:grid-cols-2 gap-8"
         >
           <ServiceCard
-            icon={<Lightbulb className="w-10 h-10 text-primary" />}
-            title="Website Creation"
-            description="We help you develop and build beautiful, modern websites that align with your business goals."
+            icon={<Bot className="w-10 h-10 text-primary" />}
+            title="Agent automation"
+            description="Agents that do the work: tool use, human approval gates, evals, monitoring and cost controls."
           />
           <ServiceCard
-            icon={<Cpu className="w-10 h-10 text-primary" />}
-            title="AI Integration"
-            description="Leverage cutting-edge artificial intelligence to automate processes, gain insights, and create intelligent solutions for your business."
+            icon={<GraduationCap className="w-10 h-10 text-primary" />}
+            title="Team training"
+            description="Cohort and private training on building production agents — the course covers harnesses, context engineering, MCP, evals and monitoring."
+            href={course.url}
           />
           <ServiceCard
-            icon={<LineChart className="w-10 h-10 text-primary" />}
-            title="Data Analytics"
-            description="Transform your data into actionable insights that inform strategic decision-making."
+            icon={<ShieldCheck className="w-10 h-10 text-primary" />}
+            title="Agent reliability review"
+            description="An audit of an agent already in production: eval design, failure modes, guardrails, and what happens when the model is wrong."
           />
           <ServiceCard
-            icon={<Rocket className="w-10 h-10 text-primary" />}
-            title="Growth Marketing"
-            description="Accelerate your business growth with data-driven marketing strategies and campaigns."
+            icon={<Wrench className="w-10 h-10 text-primary" />}
+            title="Production builds"
+            description="We build alongside your engineers until the agent runs in production."
           />
         </motion.div>
       </div>
@@ -98,12 +99,14 @@ function ServiceCard({
   icon,
   title,
   description,
+  href,
 }: {
   icon: React.ReactNode;
   title: string;
   description: string;
+  href?: string;
 }) {
-  return (
+  const card = (
     <motion.div
       variants={{
         hidden: { opacity: 0, y: 20 },
@@ -114,7 +117,7 @@ function ServiceCard({
         },
       }}
       whileHover={{ y: -5, transition: { duration: 0.2 } }}
-      className="bg-background rounded-xl p-6 shadow-sm border border-border hover:border-primary/20 transition-all duration-300"
+      className="h-full bg-background rounded-xl p-6 shadow-sm border border-border hover:border-primary/20 transition-all duration-300"
     >
       <div className="mb-4 p-3 rounded-lg inline-block bg-primary/10">
         {icon}
@@ -123,4 +126,14 @@ function ServiceCard({
       <p className="text-muted-foreground">{description}</p>
     </motion.div>
   );
+
+  if (href) {
+    return (
+      <a href={href} target="_blank" rel="noopener noreferrer" className="block h-full">
+        {card}
+      </a>
+    );
+  }
+
+  return card;
 }
