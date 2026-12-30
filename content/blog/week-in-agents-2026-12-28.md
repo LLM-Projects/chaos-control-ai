@@ -1,7 +1,7 @@
 ---
 title: "The Week in Agents — 38 Items from 21–28 December 2026"
 date: "2026-12-30"
-summary: "The week in AI agents — 38 items in five sections: Replit's 77% billing speed-up and the Lean proof that caught a 5-cent error, Google's oversight agent over 30 million tool calls at $0.08 a session, Letta's 6.7% → 77.8% memory jump, Claude Opus 5.6, a 26B model on a MacBook Air, and twelve papers on harnesses and cost."
+summary: "Replit cut billing writes 77% — a Lean proof caught the 5-cent error underneath. Google's oversight agent reviewed 30M tool calls for $0.08 a session; Letta took an open model from 6.7% to 77.8%."
 tags: ["agents", "roundup", "weekly", "enterprise"]
 ---
 
