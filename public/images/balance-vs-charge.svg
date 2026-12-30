@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 480" width="940" height="480" role="img" aria-label="Worked example: 15 cents of plan credits plus 5 dollars of top-up, two calls at 10 cents each. Processing one at a time charges call B 5 cents plan plus 5 cents top-up; the grouped calculation charges call A that split instead. Both end at 4 dollars 95 cents balance">
+  <defs>
+    <style>
+      .card  { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; }
+      .chip  { fill: #0f172a; }
+      .chipw { fill: #b45309; }
+      .title { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 600; fill: #0f172a; }
+      .hdr   { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 10.5px; font-weight: 700; fill: #94a3b8; letter-spacing: 1.3px; }
+      .ci    { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .m     { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 600; fill: #334155; }
+      .mw    { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 700; fill: #b45309; }
+      .s     { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 11px; fill: #64748b; }
+      .res   { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; }
+      .rest  { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+      .line  { stroke: #e2e8f0; stroke-width: 1; }
+    </style>
+  </defs>
+
+  <rect width="940" height="480" fill="#ffffff"/>
+  <text x="470" y="30" text-anchor="middle" class="title">A balance can be right while the charge is wrong</text>
+  <text x="470" y="50" text-anchor="middle" class="s">15¢ of plan credits + $5.00 of purchased credits · two calls arrive, 10¢ each</text>
+
+  <!-- LEFT: specification -->
+  <rect class="card" x="36" y="74" width="424" height="286" rx="10"/>
+  <text x="58" y="100" class="hdr">SPECIFICATION · ONE CALL AT A TIME</text>
+
+  <rect class="chip" x="58" y="116" width="66" height="30" rx="5"/>
+  <text x="91" y="136" text-anchor="middle" class="ci">call A</text>
+  <text x="136" y="136" class="m">10¢ from plan → 5¢ plan left</text>
+
+  <rect class="chip" x="58" y="164" width="66" height="30" rx="5"/>
+  <text x="91" y="184" text-anchor="middle" class="ci">call B</text>
+  <text x="136" y="184" class="m">5¢ plan + 5¢ top-up</text>
+
+  <line class="line" x1="58" y1="216" x2="438" y2="216"/>
+
+  <text x="58" y="244" class="s">balances after both calls</text>
+  <text x="58" y="268" class="rest">plan $0.00 · top-up $4.95</text>
+  <text x="58" y="296" class="s">call B is the one that draws 5¢</text>
+  <text x="58" y="312" class="s">from the top-up — the spec says so</text>
+
+  <!-- RIGHT: optimised -->
+  <rect class="card" x="480" y="74" width="424" height="286" rx="10"/>
+  <text x="502" y="100" class="hdr">OPTIMISED · GROUPED CALCULATION</text>
+
+  <rect class="chipw" x="502" y="116" width="66" height="30" rx="5"/>
+  <text x="535" y="136" text-anchor="middle" class="ci">call A</text>
+  <text x="580" y="136" class="mw">5¢ plan + 5¢ top-up</text>
+
+  <rect class="chip" x="502" y="164" width="66" height="30" rx="5"/>
+  <text x="535" y="184" text-anchor="middle" class="ci">call B</text>
+  <text x="580" y="184" class="m">10¢ from plan</text>
+
+  <line class="line" x1="502" y1="216" x2="882" y2="216"/>
+
+  <text x="502" y="244" class="s">balances after both calls</text>
+  <text x="502" y="268" class="rest">plan $0.00 · top-up $4.95</text>
+  <text x="502" y="296" class="mw">identical balance —</text>
+  <text x="502" y="312" class="mw">wrong call charged the top-up</text>
+
+  <text x="470" y="394" text-anchor="middle" class="s">A benchmark that compares balances passes both. The per-call debit is what differs —</text>
+  <text x="470" y="412" text-anchor="middle" class="s">and what the Lean proof checks, for every batch, on every Go change.</text>
+  <text x="470" y="446" text-anchor="middle" class="s">Source: Replit, “How we rebuilt our billing system and used agent swarms to check the math”</text>
+</svg>

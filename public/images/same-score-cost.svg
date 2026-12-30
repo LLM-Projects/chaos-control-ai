@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 470" width="940" height="470" role="img" aria-label="On the Artificial Analysis coding agent index, Perplexity CLI and GitHub Copilot Fusion both score 60, but cost 10.92 dollars and 4.13 dollars per task respectively. A MiniMax paper finds per-task token cost varies nearly threefold across eight harnesses at converging top-tier scores">
+  <defs>
+    <style>
+      .panel { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .bar   { fill: #0f172a; }
+      .barw  { fill: #b45309; }
+      .title { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 600; fill: #0f172a; }
+      .hdr   { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 10.5px; font-weight: 700; fill: #94a3b8; letter-spacing: 1.3px; }
+      .lbl   { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 600; fill: #0f172a; }
+      .val   { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .valw  { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #b45309; }
+      .s     { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 10.5px; fill: #64748b; }
+      .call  { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #b45309; }
+    </style>
+  </defs>
+
+  <rect width="940" height="470" fill="#ffffff"/>
+  <text x="470" y="30" text-anchor="middle" class="title">Same score, 3× the bill</text>
+  <text x="470" y="50" text-anchor="middle" class="s">Artificial Analysis coding-agent index, this month</text>
+
+  <!-- LEFT: score -->
+  <rect class="panel" x="30" y="74" width="420" height="230" rx="10"/>
+  <text x="50" y="102" class="hdr">SCORE</text>
+
+  <text x="50" y="146" class="lbl">Perplexity CLI</text>
+  <rect class="bar" x="50" y="156" width="240" height="24" rx="4"/>
+  <text x="300" y="173" class="val">60</text>
+
+  <text x="50" y="212" class="lbl">GitHub Copilot Fusion</text>
+  <rect class="bar" x="50" y="222" width="240" height="24" rx="4"/>
+  <text x="300" y="239" class="val">60</text>
+
+  <text x="50" y="280" class="s">identical score, joint first on the index</text>
+
+  <!-- RIGHT: cost per task -->
+  <rect class="panel" x="486" y="74" width="424" height="230" rx="10"/>
+  <text x="506" y="102" class="hdr">AVERAGE API COST PER TASK</text>
+
+  <text x="506" y="146" class="lbl">Perplexity CLI</text>
+  <rect class="barw" x="506" y="156" width="300" height="24" rx="4"/>
+  <text x="816" y="173" class="valw">$10.92</text>
+
+  <text x="506" y="212" class="lbl">GitHub Copilot Fusion</text>
+  <rect class="bar" x="506" y="222" width="113" height="24" rx="4"/>
+  <text x="629" y="239" class="val">$4.13</text>
+
+  <text x="506" y="280" class="call">2.6× the cost for the same score</text>
+
+  <!-- bottom -->
+  <text x="470" y="356" text-anchor="middle" class="s">The MiniMax paper runs one checkpoint through eight mainstream coding harnesses on 230 tasks:</text>
+  <text x="470" y="374" text-anchor="middle" class="s">top-tier scores converge, per-task token cost varies nearly threefold.</text>
+  <text x="470" y="410" text-anchor="middle" class="s">Per-token arithmetic cannot rank scaffolds that score the same.</text>
+  <text x="470" y="444" text-anchor="middle" class="s">Sources: Artificial Analysis index via The New Stack; arXiv 2612.13801</text>
+</svg>
