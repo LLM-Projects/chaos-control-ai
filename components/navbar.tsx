@@ -90,7 +90,7 @@ export default function Navbar() {
                 <Moon className="absolute h-5 w-5 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
               </Button>
               <Button asChild className="bg-primary hover:bg-primary/90 text-primary-foreground">
-                <a href="#newsletter">Subscribe</a>
+                <a href="/#newsletter">Subscribe</a>
               </Button>
             </div>
           </div>
@@ -124,7 +124,7 @@ export default function Navbar() {
             <div className="flex flex-col h-full p-6">
               <div className="flex justify-between items-center">
                 <Link href="/" className="flex items-center space-x-2">
-                  <span className="font-bold text-xl">Trailblaze</span>
+                  <span className="font-bold text-xl">Chaos Control AI</span>
                 </Link>
                 <Button variant="ghost" size="icon" onClick={() => setIsMobileMenuOpen(false)} aria-label="Close menu">
                   <X className="h-6 w-6" />
@@ -133,7 +133,7 @@ export default function Navbar() {
               <div className="flex flex-col space-y-8 mt-12">
                 <MobileNavLinks closeMenu={() => setIsMobileMenuOpen(false)} />
                 <Button asChild className="w-full">
-                  <a href="#newsletter">Subscribe</a>
+                  <a href="/#newsletter">Subscribe</a>
                 </Button>
               </div>
             </div>
@@ -147,10 +147,10 @@ export default function Navbar() {
 function NavLinks({ isScrolled }: { isScrolled: boolean }) {
   return (
     <nav className="flex items-center space-x-8">
-      <NavLink href="#services" isScrolled={isScrolled}>What We Offer</NavLink>
+      <NavLink href="/#services" isScrolled={isScrolled}>What We Offer</NavLink>
       <NavLink href="/blog" isScrolled={isScrolled}>Blog</NavLink>
-      <NavLink href="#testimonials" isScrolled={isScrolled}>Testimonials</NavLink>
-      <NavLink href="#contact" isScrolled={isScrolled}>Contact</NavLink>
+      <NavLink href="/#testimonials" isScrolled={isScrolled}>Testimonials</NavLink>
+      <NavLink href="/#contact" isScrolled={isScrolled}>Contact</NavLink>
     </nav>
   )
 }
@@ -158,16 +158,16 @@ function NavLinks({ isScrolled }: { isScrolled: boolean }) {
 function MobileNavLinks({ closeMenu }: { closeMenu: () => void }) {
   return (
     <nav className="flex flex-col space-y-6">
-      <MobileNavLink href="#services" onClick={closeMenu}>
+      <MobileNavLink href="/#services" onClick={closeMenu}>
         What We Offer
       </MobileNavLink>
       <MobileNavLink href="/blog" onClick={closeMenu}>
         Blog
       </MobileNavLink>
-      <MobileNavLink href="#testimonials" onClick={closeMenu}>
+      <MobileNavLink href="/#testimonials" onClick={closeMenu}>
         Testimonials
       </MobileNavLink>
-      <MobileNavLink href="#contact" onClick={closeMenu}>
+      <MobileNavLink href="/#contact" onClick={closeMenu}>
         Contact
       </MobileNavLink>
     </nav>
