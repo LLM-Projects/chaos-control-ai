@@ -5,9 +5,9 @@ summary: "Thirty-eight items from the week, each self-contained: Replit's Lean p
 tags: ["agents", "roundup", "weekly", "enterprise"]
 ---
 
-A weekly news file on AI agents: everything from the week that survives the cut, each item standing on its own — what happened, the number, and a link to the source. Items are grouped into a few categories, and the categories change as the weeks do.
+The week in AI agents, 21–28 December 2026: what shipped, what got measured, and what broke — 38 items in five sections (verification and oversight; memory, harnesses and evals; models, tools and infrastructure; security; and sponsored posts, labelled). Every item stands on its own: the result, the number, the source. Twenty-six come from The New Stack's feed, twelve from an arXiv query.
 
-This edition covers 21–28 December 2026: 38 items, 26 from The New Stack's feed and 12 from an arXiv query. Items marked *sponsored* are paid posts on The New Stack, included for completeness and labelled.
+Three results from the week, if you only have a minute: Replit's agent swarm cut billing writes by 77%, and what caught a 5-cent per-call error underneath it was a Lean proof. Google's security oversight agent reviewed 30 million tool calls in seven days for $0.08 per coding session. Letta's FrontierMemory took an open-weight model from 6.7% to 77.8% on its benchmark without retraining it.
 
 ## Verification and oversight
 
@@ -47,49 +47,49 @@ On Letta's FrontierMemory benchmark, Moonshot's Kimi K3.1 Pro passed 3 of 45 tri
 
 [arXiv 2612.13801](https://arxiv.org/abs/2612.13801) runs one M4 checkpoint through eight mainstream coding harnesses on 230 tasks: top-tier scores converge while per-task token cost varies nearly threefold. It claims its own harness matches Claude Code quality with 57% fewer tokens — the paper is written by the team that built the harness, and its [code is MIT-licensed](https://github.com/MiniMax-AI/minimax-code).
 
-### The Harness Effect: orchestration design and token economics
+### The Harness Effect: swapping the orchestration layer cut cost per task 41%
 
-[arXiv 2607.06906](https://arxiv.org/abs/2607.06906) isolates the harness by swapping only the orchestration across 22 locked tasks and six foundation models — arguing "token maxing" (longer traces, more turns, wider tool payloads) is the driver of rising spend and the harness is the lever against it.
+[arXiv 2607.06906](https://arxiv.org/abs/2607.06906) holds 22 tasks and six foundation models constant and changes only the orchestration layer: blended cost per task falls from $0.21 to $0.12 (−41%), median wall-clock from 48 s to 27 s (−44%), tokens per task from 14.2k to 8.8k (−38%), and completion quality stays at parity (0.78 → 0.81). Every model got cheaper (33–61%), quality per dollar rose 82%, and task-completions per million tokens went 54.9 → 92.0.
 
-### Finding the Right Fit: model rankings reverse across harnesses
+### Finding the Right Fit: Claude leads GPT by 7.94 points in one harness and trails by 30.16 in another
 
-[arXiv 2610.00917](https://arxiv.org/abs/2610.00917) evaluates 66 configurations (four harnesses × five models, plus native pairs). On Terminal-Bench 4, Claude leads GPT by 7.94 points in OpenHands and trails it by 30.16 points in PI. For four of five models the best harness changed from one benchmark to another.
+[arXiv 2610.00917](https://arxiv.org/abs/2610.00917) evaluates 66 configurations — four harnesses (OpenHands, DeepSeek Harness, PI, openJiuwen) × five models, plus native pairs — and finds model rankings reverse across harnesses: on Terminal-Bench 4, Claude leads GPT by 7.94 points in OpenHands and trails it by 30.16 in PI. For four of five models the best harness changes with the benchmark; GPT under PI scores higher than under DSH at under a quarter of the cost per task.
 
-### Shortening agent skills leaves cost per task unchanged
+### Shortening agent skills saves nothing — and rewriting them with an LLM hurts the small model
 
-[arXiv 2607.03048](https://arxiv.org/abs/2607.03048) tested shortening skills by up to 54% on 40 SkillsBench tasks. Cost per task stayed at or slightly above the original, because the skill is a small and mostly cached part of the text the agent processes.
+[arXiv 2607.03048](https://arxiv.org/abs/2607.03048) shortened skills by up to 54% on 40 SkillsBench tasks: cost per task stayed at or slightly above the original, because the skill is small and mostly cached. Rewriting with an LLM cut success on the small model from 42.5% to between 29.2% and 37.5%. The big lever was the model itself: +18–27 points at 4.6–6.5× the cost.
 
-### D-Skill: distilling a teacher's behaviour into a natural-language skill
+### D-Skill: closing 75–95% of the teacher-student gap with a text file, not a fine-tune
 
-[arXiv 2610.28914](https://arxiv.org/abs/2610.28914) treats the teacher model as a black box and distils its behavioural advantage into an interpretable skill by comparing paired rollouts — no access to the student's weights needed.
+[arXiv 2610.28914](https://arxiv.org/abs/2610.28914) treats the teacher as a black box and distils its behavioural advantage into a natural-language skill document. Across three benchmarks it closes 75–95% of the teacher-student gap without touching weights, beats one-epoch SFT baselines, and costs 5.7–8.3× less per task than the teacher.
 
-### ReTrace: turning an SOP and a few runs into a planner-free workflow
+### ReTrace: code, not an LLM, picks the next step — 24% cheaper at near-agent success
 
-[arXiv 2611.14492](https://arxiv.org/abs/2611.14492) extracts the condition behind each step of a standard operating procedure from logged agent runs and generates an executable workflow in which code, not an LLM, selects the next step.
+[arXiv 2611.14492](https://arxiv.org/abs/2611.14492) compiles an SOP plus a few logged runs into a workflow where code selects the next step: on 79 production procedures, 93.8% completion against 96.8% for the agent, at 24% lower cost per task; on τ²-Bench, 75.8% vs 80.6% while running in 1.3 s instead of 170 s.
 
-### Loop-triggered routing: escalate to an LLM only when execution stalls
+### LoopRoute: escalate to an LLM only when the agent starts looping — success up 21%, 60% and 30%
 
-[arXiv 2611.25363](https://arxiv.org/abs/2611.25363) uses recurring state-action pairs as a signal of a stalled agent, and routes to LLM reasoning only then, keeping the cheap model's fast local action selection otherwise.
+[arXiv 2611.25363](https://arxiv.org/abs/2611.25363) uses recurring state-action pairs as a stall signal: a cheap decision model acts by default and an LLM steps in when a loop is detected. Mean gains 21.0%, 60.1% and 30.1% on ALFWorld, MapReader and TextWorld cooking, at substantially lower API time and cost per task than full LLM control.
 
-### Bellman Language Models: solve each recurring decision once, then reuse it
+### Bellman Language Models: solving recurring decisions once cuts Opus 5.5's model calls and cost per task by ~98%
 
-[arXiv 2610.24871](https://arxiv.org/abs/2610.24871) ("Discretize, Then Decide") treats bounded agent decision-making as an optimisation problem solved once and reused, rather than re-derived from the prompt every turn.
+[arXiv 2610.24871](https://arxiv.org/abs/2610.24871) ("Discretize, Then Decide") turns bounded decision-making into an MDP solved once from logs. On τ²-bench telecom, a controller with no model solves 79% of tasks; Qwen3.8-27B goes 29% → 96% with 93% fewer model calls; Claude Opus 5.5, at 96% on its own, cuts model calls and cost per task by about 98% and solves two more tasks. Where the hard part is writing content rather than picking a move — SymPy issues — it helps little.
 
-### Build or Adopt? Volvo compared its custom harness with Claude Code and OpenCode
+### Build or Adopt: Volvo's general-purpose harnesses cost 2.6–10.7× more per task yet cut total monthly cost 3–66%
 
-[arXiv 2610.33636](https://arxiv.org/abs/2610.33636) compares a production, custom-built harness against two general-purpose harnesses, same MCP tools and same models, up to four models, on Volvo's in-vehicle infotainment GUI test cases, and interviews ten practitioners.
+[arXiv 2610.33636](https://arxiv.org/abs/2610.33636) compares Volvo's custom harness with Claude Code and OpenCode, same MCP tools and same models: the general-purpose ones match success but vary more across runs, at 2.6–10.7× higher inference cost per task. Including engineering effort, a nightly IVI regression suite runs 3–66% cheaper per month. On open-ended public-app tasks they succeed more often.
 
-### Minara Agent: a finance-native runtime with permission tiers and spending limits
+### Minara Agent: a finance-native runtime that leads its benchmarks
 
-[arXiv 2612.19065](https://arxiv.org/abs/2612.19065) describes a runtime for financial agents: host policy enforces permission tiers, scoped confirmation and spending limits at tool dispatch, with a persistent methodology store tying rules to executed trades.
+[arXiv 2612.19065](https://arxiv.org/abs/2612.19065) enforces permission tiers, scoped confirmation and spending limits at tool dispatch. It leads FinReportBench under all three base models (51.3, 51.4, 50.4), BrowseComp at 66.50% and SpreadsheetBench 2 at 22.90% with GPT-5.6 Luna Pro, and sits in the top two on Terminal-Bench v2.1 under every model.
 
-### Coding Agents Aren't Enough: a purpose-built security layer for cloud investigation
+### Coding agents aren't enough: a security layer beat them on 24 of 28 tasks at 17.8–20.8× lower cost
 
-[arXiv 2609.30345](https://arxiv.org/abs/2609.30345) evaluates the Sola Security Brain against two coding agents given read-only cloud credentials, arguing that population-level security questions need a complete inventory, not a partial answer from a search.
+[arXiv 2609.30345](https://arxiv.org/abs/2609.30345) scores the Sola Security Brain against Claude Code and Codex on the same live AWS environment: 0.549 coverage vs 0.340 and 0.281, leading 24 of 28 tasks. It also names the agents' failure pattern — "sample-and-generalise": Claude Code reported no bucket policies existed after checking four bucket families, sampling 40 of roughly 5,000 buckets in an account where 65 carry a wildcard-principal read grant.
 
-### StateAct: program state before pixels
+### StateAct: program state before pixels — 20.6% → 26.9% on OSWorld 2.0 at ~9× lower cost
 
-[arXiv 2607.22798](https://arxiv.org/abs/2607.22798) is a code-first harness for computer-use agents: the main agent works on program state, and a GUI subagent handles screenshots and clicks on only 28 of 108 tasks — 1.1% of main-agent steps.
+[arXiv 2607.22798](https://arxiv.org/abs/2607.22798) gives the main agent code access to program state and uses a GUI subagent on only 28 of 108 tasks (1.1% of main-agent steps). On OSWorld 2.0 it lifts Claude Opus 4.8 from 20.6% to 26.9% binary success (54.8% → 61.6% partial) at ~9× lower cost per task than screenshots alone.
 
 ## Models, tools and infrastructure
 
