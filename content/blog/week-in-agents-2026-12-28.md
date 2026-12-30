@@ -1,15 +1,13 @@
 ---
-title: "The Week in Agents — 21–28 December 2026"
+title: "The Week in Agents — 38 Items from 21–28 December 2026"
 date: "2026-12-30"
 summary: "Thirty-eight items from the week, each self-contained: Replit's Lean proof, DeepMind's eight-cent check, METR's 15% block rate, Letta's 6.7% → 77.8%, Claude Opus 5.6, a 26B model on a MacBook Air, a malicious Qwen4 repo, and twelve papers on harnesses, memory and cost."
 tags: ["agents", "roundup", "weekly", "enterprise"]
 ---
 
-This is a different format from the usual essay on this blog: a weekly news file. Every item below stands on its own — what happened, the number, and a link to the source. Read the ones you care about; the rest is here so that nothing from the week disappears.
+A weekly news file on AI agents: everything from the week that survives the cut, each item standing on its own — what happened, the number, and a link to the source. Items are grouped into a few categories, and the categories change as the weeks do.
 
-The week's single narrative piece — on verification, and what a check costs — is [here](/blog/eight-cents-a-session/).
-
-Sources for this file: The New Stack's feed (26 items, 21–26 December 2026) and one arXiv query (`abs:"agent" AND abs:"cost per task"`, 12 papers). Items marked *sponsored* are paid posts on The New Stack, included for completeness and labelled.
+This edition covers 21–28 December 2026: 38 items, 26 from The New Stack's feed and 12 from an arXiv query. Items marked *sponsored* are paid posts on The New Stack, included for completeness and labelled.
 
 ## Verification and oversight
 
@@ -153,7 +151,3 @@ Included for completeness — these are paid posts on The New Stack, not indepen
 - **Nutanix: deploying durable Kubernetes in the AI era** — the add-on trap: Kubernetes ships three releases a year and teams stack dozens of tools on top. [link](https://thenewstack.io/kubernetes-cluster-maintenance-nutanix/)
 - **CloudBolt: every major cloud has an MCP server, and each logs agent actions differently** — AWS marks MCP traffic with `aws:ViaAWSMCPService` and `aws:CalledViaAWSMCP`, but a Lambda hop under its own execution role does not carry the marker. [link](https://thenewstack.io/mcp-server-security-checks/)
 - **RapidFort: scanning more won't save security teams from the AI vulnerability surge** — the argument that vulnerability discovery economics changed with AI. [link](https://thenewstack.io/beyond-scanning-ai-vulnerabilities/)
-
----
-
-*Sources: The New Stack RSS feed, 21–26 December 2026 (26 items); arXiv API query `abs:"agent" AND abs:"cost per task"`, 12 papers. The four items that became this week's essay — Replit, Google DeepMind, Perplexity and MiniMax — appear here in short form as well.*
