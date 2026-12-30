@@ -57,7 +57,6 @@ export default function Newsletter() {
           >
             Practical writing on shipping AI agents in production — architecture,
             failure modes, and what actually holds up when nobody is watching.
-            Free, and no filler.
           </motion.p>
 
           <motion.div
