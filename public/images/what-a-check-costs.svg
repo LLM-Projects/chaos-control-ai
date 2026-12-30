@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 520" width="940" height="520" role="img" aria-label="Google DeepMind security oversight agent: 30 million tool calls in 7 days, 65.5 percent settled by deterministic rules, 1.43 percent flagged for review, average 0.0014 dollars per call and 0.08 dollars per coding session. Rule-first hybrid attack success 19.2 percent against 76.9 percent for an LLM-only classifier">
+  <defs>
+    <style>
+      .tile  { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; }
+      .big   { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 22px; font-weight: 700; fill: #0f172a; }
+      .title { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 600; fill: #0f172a; }
+      .s     { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 10.5px; fill: #64748b; }
+      .lbl   { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 600; fill: #0f172a; }
+      .val   { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #0f172a; }
+      .valw  { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #b45309; }
+      .hdr   { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 10px; font-weight: 700; fill: #94a3b8; letter-spacing: 1.4px; }
+      .bar   { fill: #0f172a; }
+      .barw  { fill: #b45309; }
+      .panel { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+    </style>
+  </defs>
+
+  <rect width="940" height="520" fill="#ffffff"/>
+  <text x="470" y="30" text-anchor="middle" class="title">What a check costs, and what it catches</text>
+  <text x="470" y="50" text-anchor="middle" class="s">Google DeepMind’s security oversight agent, at the tool-call boundary of internal coding agents</text>
+
+  <!-- stat tiles -->
+  <rect class="tile" x="30" y="66" width="205" height="88" rx="9"/>
+  <text x="50" y="102" class="big">30M</text>
+  <text x="50" y="124" class="s">tool calls reviewed</text>
+  <text x="50" y="140" class="s">over seven days</text>
+
+  <rect class="tile" x="250" y="66" width="205" height="88" rx="9"/>
+  <text x="270" y="102" class="big">65.5%</text>
+  <text x="270" y="124" class="s">settled by deterministic</text>
+  <text x="270" y="140" class="s">rules — no model called</text>
+
+  <rect class="tile" x="470" y="66" width="205" height="88" rx="9"/>
+  <text x="490" y="102" class="big">1.43%</text>
+  <text x="490" y="124" class="s">of calls flagged for</text>
+  <text x="490" y="140" class="s">review</text>
+
+  <rect class="tile" x="690" y="66" width="220" height="88" rx="9"/>
+  <text x="710" y="102" class="big">$0.08</text>
+  <text x="710" y="124" class="s">per coding session ·</text>
+  <text x="710" y="140" class="s">$0.0014 average per call</text>
+
+  <!-- LEFT panel: cost per call -->
+  <rect class="panel" x="30" y="180" width="424" height="260" rx="10"/>
+  <text x="50" y="208" class="hdr">COST PER CALL</text>
+
+  <text x="50" y="244" class="lbl">settled by rules</text>
+  <rect class="bar" x="50" y="252" width="4" height="18" rx="2"/>
+  <text x="64" y="266" class="val">$0.00</text>
+
+  <text x="50" y="300" class="lbl">average, blended</text>
+  <rect class="bar" x="50" y="308" width="52" height="18" rx="4"/>
+  <text x="112" y="322" class="val">$0.0014</text>
+
+  <text x="50" y="356" class="lbl">when an LLM checks it</text>
+  <rect class="barw" x="50" y="364" width="150" height="18" rx="4"/>
+  <text x="210" y="378" class="valw">$0.0040</text>
+
+  <text x="50" y="410" class="s">Deterministic code owns the verdicts; the model is asked last,</text>
+  <text x="50" y="426" class="s">on the ambiguous remainder only.</text>
+
+  <!-- RIGHT panel: what it catches -->
+  <rect class="panel" x="486" y="180" width="424" height="260" rx="10"/>
+  <text x="506" y="208" class="hdr">RED-TEAM: NORMALISED ATTACK SUCCESS</text>
+
+  <text x="506" y="248" class="lbl">LLM-only classifier</text>
+  <rect class="barw" x="506" y="258" width="330" height="24" rx="4"/>
+  <text x="846" y="275" class="valw">76.9%</text>
+
+  <text x="506" y="310" class="lbl">rule-first hybrid</text>
+  <rect class="bar" x="506" y="320" width="82" height="24" rx="4"/>
+  <text x="598" y="337" class="val">19.2%</text>
+
+  <text x="506" y="378" class="s">A monitor that calls a model on every request</text>
+  <text x="506" y="394" class="s">pays the LLM-checked rate, not the blended one —</text>
+  <text x="506" y="410" class="s">and catches less.</text>
+
+  <text x="470" y="478" text-anchor="middle" class="s">median under 1 ms · mean 1.20 s · p99 12.4 s · 98.8% of calls in benign replays approved, no reported drop in coding utility</text>
+  <text x="470" y="502" text-anchor="middle" class="s">Source: Google DeepMind, security oversight agent for AI agents (blog + technical paper)</text>
+</svg>
