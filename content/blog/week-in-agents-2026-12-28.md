@@ -5,9 +5,9 @@ summary: "The week in AI agents — 38 items in five sections: Replit's 77% bill
 tags: ["agents", "roundup", "weekly", "enterprise"]
 ---
 
-The week in AI agents, 21–28 December 2026: what shipped, what got measured, and what broke — 38 items in five sections (verification and oversight; memory, harnesses and evals; models, tools and infrastructure; security; and sponsored posts, labelled). Every item stands on its own: the result, the number, the source. Twenty-six come from The New Stack's feed, twelve from an arXiv query.
+Replit's coding-agent swarm cut the database writes behind a billing debit by 77%, then a second swarm proved in Lean that the faster code still charged every call in the same order as the specification. The bug it caught would have survived a balance check: both allocations end at the same $4.95.
 
-Three results from the week, if you only have a minute: Replit's agent swarm cut billing writes by 77%, and what caught a 5-cent per-call error underneath it was a Lean proof. Google's security oversight agent reviewed 30 million tool calls in seven days for $0.08 per coding session. Letta's FrontierMemory took an open-weight model from 6.7% to 77.8% on its benchmark without retraining it.
+Google's security oversight agent reviewed 30 million tool calls in seven days at $0.08 per coding session, settling 65.5% of them in rules without calling a model. Letta's FrontierMemory took Moonshot's open-weight Kimi from 6.7% to 77.8% by giving it memories written by Claude Opus 5.6. Anthropic shipped Opus 5.6 and Sonnet 5.6, Fermion shrank a 26B-parameter reasoning model to 4.8GB, and JFrog found malware in a repackaged Qwen4 on Hugging Face.
 
 ## Verification and oversight
 
