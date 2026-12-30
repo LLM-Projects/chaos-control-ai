@@ -1,7 +1,7 @@
 ---
 title: "The Week in Agents — 38 Items from 21–28 December 2026"
 date: "2026-12-30"
-summary: "Thirty-eight items from the week, each self-contained: Replit's Lean proof, DeepMind's eight-cent check, METR's 15% block rate, Letta's 6.7% → 77.8%, Claude Opus 5.6, a 26B model on a MacBook Air, a malicious Qwen4 repo, and twelve papers on harnesses, memory and cost."
+summary: "The week in AI agents — 38 items in five sections: Replit's 77% billing speed-up and the Lean proof that caught a 5-cent error, Google's oversight agent over 30 million tool calls at $0.08 a session, Letta's 6.7% → 77.8% memory jump, Claude Opus 5.6, a 26B model on a MacBook Air, and twelve papers on harnesses and cost."
 tags: ["agents", "roundup", "weekly", "enterprise"]
 ---
 
