@@ -56,8 +56,8 @@ export default function OurWorks() {
             variants={itemVariants}
             className="max-w-2xl mx-auto text-muted-foreground"
           >
-            The public work: a production RAG book, a course on enterprise
-            agents, and a weekly research digest.
+            A production RAG book, a course on enterprise agents, weekly research
+            — and the websites and campaigns we built before.
           </motion.p>
         </motion.div>
 
@@ -68,7 +68,7 @@ export default function OurWorks() {
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
         >
           <ProjectCard
-            image="https://i.imgur.com/FO25NdC.png"
+            image="https://i.imgur.com/mIEy8cT.png"
             title="Retrieval-Augmented Generation in Production with Haystack"
             url="https://learning.oreilly.com/library/view/retrieval-augmented-generation-in/9781098165161/"
             platform="O'Reilly Media"
@@ -86,6 +86,20 @@ export default function OurWorks() {
             title="The Week in Agents"
             url="/blog"
             platform="Weekly research"
+            description=""
+          />
+          <ProjectCard
+            image="https://i.imgur.com/FO25NdC.png"
+            title="Music Do Re Mi"
+            url="https://musicdoremi.com"
+            platform="Website Creation"
+            description=""
+          />
+          <ProjectCard
+            image="https://i.imgur.com/rzy0Oy7.png"
+            title="YiFan Restaurant"
+            url=""
+            platform="Social Media Marketing"
             description=""
           />
         </motion.div>

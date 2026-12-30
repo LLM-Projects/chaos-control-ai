@@ -13,6 +13,12 @@ export default function Testimonials() {
   const testimonials = [
     {
       quote:
+        "Fantastic service, our website was designed with the help of this company and turned out wonderful. Everything was very detailed and included all the necessary information I wanted to include.\n\nThe process was very efficient, from communication to production. I highly recommend them to anyone wanting to create a website.",
+      author: "Ann Wang",
+      role: "Customer",
+    },
+    {
+      quote:
         "I am grateful for your course, as it has equipped me with the essential knowledge I absolutely needed to bring my PoC GenAI project at my organization to production-ready level.",
       author: "Nataliya Portman",
       role: "Senior Data Scientist · CBC/Radio-Canada",
@@ -71,10 +77,10 @@ export default function Testimonials() {
             TESTIMONIALS
           </motion.div>
           <motion.h2 variants={itemVariants} className="text-3xl md:text-4xl font-bold mb-4">
-            What attendees say
+            What clients and attendees say
           </motion.h2>
           <motion.p variants={itemVariants} className="max-w-2xl mx-auto text-muted-foreground">
-            Quotes from people who took the course.
+            Quotes from course attendees and clients.
           </motion.p>
         </motion.div>
 
